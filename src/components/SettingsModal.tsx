@@ -21,6 +21,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [timerEnabled, setTimerEnabled] = useState<boolean>(settings.timerEnabled);
   const [savedSuccess, setSavedSuccess] = useState<boolean>(false);
 
+  const dialog = React.useRef<HTMLDialogElement>(null)
+  React.useEffect(() => {
+    const element = dialog.current
+    if (!isOpen || !element) return
+    element.showModal()
+    return () => element.close()
+  }, [isOpen])
+
   if (!isOpen) return null;
 
   const handleSave = () => {
@@ -50,15 +58,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-fadeIn">
+    <dialog ref={dialog} aria-labelledby="settings-heading" onCancel={onClose}
+      className="m-auto w-full max-w-sm bg-transparent p-4 backdrop:bg-black/40">
       <div className="relative w-full max-w-sm rounded-xl border border-[#e4e4e1] bg-white p-5 shadow-2xl">
         <div className="flex items-center justify-between border-b border-[#e4e4e1] pb-3">
           <div className="flex items-center space-x-2">
             <Sliders className="w-4 h-4 text-[#5546d9]" />
-            <h3 className="text-sm font-semibold text-[#242434] font-mono">Platform Settings</h3>
+            <h3 id="settings-heading" className="text-sm font-semibold text-[#242434] font-mono">Platform Settings</h3>
           </div>
           <button
-            onClick={onClose}
+            aria-label="Close settings" onClick={onClose}
             className="p-1 text-[#6c6c7a] hover:text-[#242434] hover:bg-[#f8f8f6] rounded-md cursor-pointer transition-colors"
           >
             <X className="w-4 h-4" />
@@ -115,6 +124,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };
