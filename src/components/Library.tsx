@@ -246,6 +246,7 @@ export default function Library({
   const position = track.findIndex((item) => item.id === id)
   const remaining = list.filter((item) => item.id !== id && !history[item.id]?.solved)
   const next = !today && (remaining.find((item) => track.indexOf(item) > position) ?? remaining[0])
+  const canSubmit = !busy && !!code.trim() && code.trim() !== q.starter.trim()
   const passed =
     result?.checks.length === q.cases.length &&
     result.checks.every((t) => t.passed)
@@ -317,6 +318,13 @@ export default function Library({
           </pre>
           <textarea
             aria-label="Solution"
+            aria-keyshortcuts="Control+Enter Meta+Enter"
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+                event.preventDefault()
+                if (canSubmit && !event.repeat) void submit(q, code)
+              }
+            }}
             spellCheck={false}
             autoCapitalize="none"
             disabled={busy}
@@ -337,9 +345,7 @@ export default function Library({
             </button>
             <button
               className="primary"
-              disabled={
-                busy || !code.trim() || code.trim() === q.starter.trim()
-              }
+              disabled={!canSubmit} title="Check with Ctrl+Enter or Command+Enter"
               onClick={() => submit(q, code)}
             >
               {busy ? 'Checking…' : 'Check answer'}
