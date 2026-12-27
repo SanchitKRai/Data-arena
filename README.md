@@ -1,4 +1,14 @@
-# Data Arena v02.1
+# Data Arena v02.2
+
+This release includes the v02.1 library. Open **Today** for a daily challenge, due reviews and a recommendation. Your local calendar determines the daily problem. Each exercise appears once per 132-day rotation.
+
+- A miss makes the exercise due immediately. Each successful due review schedules the next one in 1, 3, 7, 14 and then 30 days. A second success before the due date does not advance the schedule.
+- Recommendations prioritize unseen problems in the same language and topic as previous mistakes. Repeated successful recalls reduce the weight of those misses. The original six guided lessons and Quick Revision are separate from this schedule.
+- Today's answer editor starts fresh each day and preserves the library draft separately. Exercises attempted on v02.1 without a review date enter the due queue. Resetting progress clears both.
+- First solves earn 20 XP. A successful review on a later date can maintain the practice streak without awarding XP. Misses inform the schedule without lowering global accuracy. History stays in this browser, without an account or reminders.
+- Run npm test for curriculum and scheduling checks. After npm run build, npm run smoke checks all three browser flows including simulated days in Chrome.
+
+## Data Arena v02.1
 
 Open **Library** to search 108 Python, 12 SQL and 12 Pandas exercises. Choose a topic or filter by completion. Each exercise has a worked example, a saved local draft, per-case feedback and 20 XP for first completion. SQL uses AlaSQL with a table called dataset. Pandas uses a DataFrame and downloads packages from jsDelivr on first use.
 

@@ -16,6 +16,7 @@ export function Navbar({
 }: Props) {
   const links: [ArenaType, string][] = [
     ['dashboard', 'Home'],
+    ['today', 'Today'],
     ['library', 'Library'],
     ['path', 'Python path'],
     ['revision', 'Quick revision'],

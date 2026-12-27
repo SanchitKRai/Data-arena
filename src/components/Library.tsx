@@ -1,3 +1,5 @@
+import { Today } from './Today'
+import { dayLabel, localDay, recordAttempt } from '../services/schedule'
 import { useState, useRef, useEffect } from 'react'
 import {
   ArrowRight,
@@ -22,15 +24,28 @@ import './library.css'
 
 export default function Library({
   update,
+  today = false,
 }: {
+  today?: boolean
   update: (p: UserProfile) => void
 }) {
   const [history, setHistory] = useState(readHistory)
+  const [id, setId] = useState('')
+  const [day, setDay] = useState(localDay)
+  useEffect(() => {
+    if (id) return
+    const refresh = () => setDay(localDay())
+    const timer = window.setInterval(refresh, 30000)
+    window.addEventListener('focus', refresh)
+    return () => {
+      clearInterval(timer)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [id])
   const [domain, setDomain] = useState('Python')
   const [topic, setTopic] = useState('')
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('')
-  const [id, setId] = useState('')
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState<Outcome>()
   const [warning, setWarning] = useState(false)
@@ -53,6 +68,7 @@ export default function Library({
   )
   const q = bank.find((item) => item.id === id)
   function open(key: string) {
+    setDay(localDay())
     setId(key)
     setResult(undefined)
     window.scrollTo(0, 0)
@@ -87,18 +103,27 @@ export default function Library({
       outcome.checks.length === item.cases.length &&
       outcome.checks.every((t) => t.passed)
     const old = history[item.id] || {}
+    const now = localDay()
+    setDay(now)
+    const entry = recordAttempt(old, passed, now)
     save({
       ...history,
-      [item.id]: {
-        ...old,
-        draft: code,
-        attempts: (old.attempts || 0) + 1,
-        solved: old.solved || passed,
-      },
+      [item.id]: today
+        ? { ...entry, reviewDraft: code, reviewDay: now }
+        : { ...entry, draft: code },
     })
-    if (!old.solved && passed)
-      update(addXpAndRecordAttempt(20, true, false, item.domain, 100).profile)
+    if (passed && (!old.solved || old.lastPass !== now))
+      update(
+        addXpAndRecordAttempt(
+          old.solved ? 0 : 20,
+          true,
+          false,
+          item.domain,
+          100,
+        ).profile,
+      )
   }
+  if (!q && today) return <Today day={day} history={history} open={open} />
   if (!q)
     return (
       <section className="v2 library">
@@ -198,8 +223,24 @@ export default function Library({
         </div>
       </section>
     )
-  const code = history[id]?.draft ?? q.starter
-  const next = list.find((item) => item.id !== id && !history[item.id]?.solved)
+  const current = history[id]
+  const code =
+    (today
+      ? current?.reviewDay === day
+        ? current.reviewDraft
+        : undefined
+      : current?.draft) ?? q.starter
+  function edit(value: string) {
+    setResult(undefined)
+    save({
+      ...history,
+      [id]: today
+        ? { ...current, reviewDay: day, reviewDraft: value }
+        : { ...current, draft: value },
+    })
+  }
+  const next =
+    !today && list.find((item) => item.id !== id && !history[item.id]?.solved)
   const passed =
     result?.checks.length === q.cases.length &&
     result.checks.every((t) => t.passed)
@@ -208,7 +249,7 @@ export default function Library({
       <div className="spread">
         <button className="subtle" disabled={busy} onClick={() => open('')}>
           <ChevronLeft size={16} />
-          All exercises
+          {today ? 'Today’s practice' : 'All exercises'}
         </button>
         <span>
           {q.domain} / {q.topic}
@@ -275,13 +316,7 @@ export default function Library({
             autoCapitalize="none"
             disabled={busy}
             value={code}
-            onChange={(e) => {
-              setResult(undefined)
-              save({
-                ...history,
-                [id]: { ...history[id], draft: e.target.value },
-              })
-            }}
+            onChange={(e) => edit(e.target.value)}
           />
           <div className="spread">
             <button
@@ -289,11 +324,7 @@ export default function Library({
               disabled={busy}
               onClick={() => {
                 if (confirm('Replace your draft with the starter?')) {
-                  save({
-                    ...history,
-                    [id]: { ...history[id], draft: q.starter },
-                  })
-                  setResult(undefined)
+                  edit(q.starter)
                 }
               }}
             >
@@ -318,9 +349,19 @@ export default function Library({
                 {'\nExpected ' + t.expected + ' · Got ' + t.actual}
               </pre>
             ))}
+            {passed && current?.due && (
+              <p className="solved">Next review · {dayLabel(current.due)}</p>
+            )}
             {passed && (
-              <button className="primary" onClick={() => open(next?.id || '')}>
-                {next ? 'Next exercise' : 'Back to library'}
+              <button
+                className="primary"
+                onClick={() => open(next ? next.id : '')}
+              >
+                {today
+                  ? 'Back to today'
+                  : next
+                    ? 'Next exercise'
+                    : 'Back to library'}
                 <ArrowRight size={16} />
               </button>
             )}

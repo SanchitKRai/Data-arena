@@ -1,6 +1,6 @@
 // Core TypeScript Types for DATA SKILLS ARENA
 
-export type ArenaType = 'library' | 'path' | 'progress' | 'dashboard' | 'revision' | 'analyst' | 'datascience' | 'interview' | 'weaknesses' | 'ide';
+export type ArenaType = 'today' | 'library' | 'path' | 'progress' | 'dashboard' | 'revision' | 'analyst' | 'datascience' | 'interview' | 'weaknesses' | 'ide';
 
 export type UserRank = 
   | 'Beginner' 

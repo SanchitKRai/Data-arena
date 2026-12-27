@@ -75,7 +75,18 @@ export async function grade(q: Exercise, code: string): Promise<Outcome> {
 export const practiceKey = 'arena_practice_021'
 export type History = Record<
   string,
-  { draft?: string; solved?: boolean; attempts?: number }
+  {
+    draft?: string
+    solved?: boolean
+    attempts?: number
+    due?: number
+    stage?: number
+    misses?: number
+    lastTry?: number
+    lastPass?: number
+    reviewDraft?: string
+    reviewDay?: number
+  }
 >
 export function readHistory(): History {
   try {

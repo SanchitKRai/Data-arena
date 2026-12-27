@@ -100,6 +100,14 @@ export function Home({ go }: { go: (arena: ArenaType) => void }) {
           </footer>
         </div>
       </div>
+      <button className="libraryBanner todayLink" onClick={() => go('today')}>
+        <Zap size={19} />
+        Today’s practice{' '}
+        <span>
+          Daily challenge · Personal recommendations · Scheduled reviews
+        </span>
+        <ArrowRight size={18} />
+      </button>
       <button className="libraryBanner" onClick={() => go('library')}>
         <CodeXml size={20} />
         Exercise library <span>108 Python · 12 SQL · 12 Pandas</span>
