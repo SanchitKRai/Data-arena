@@ -61,7 +61,9 @@ export default function Library({
     (q) =>
       (!topic || q.topic === topic) &&
       (!status ||
-        (status === 'done' ? history[q.id]?.solved : !history[q.id]?.solved)) &&
+        (status === 'done' && history[q.id]?.solved) ||
+        (status === 'todo' && !history[q.id]?.solved) ||
+        (status === 'draft' && !history[q.id]?.solved && history[q.id]?.draft?.trim() !== q.starter.trim() && !!history[q.id]?.draft?.trim())) &&
       (q.title + ' ' + q.task + ' ' + q.topic)
         .toLowerCase()
         .includes(search.trim().toLowerCase()),
@@ -188,6 +190,7 @@ export default function Library({
           >
             <option value="">All exercises</option>
             <option value="todo">Unsolved</option>
+            <option value="draft">In progress</option>
             <option value="done">Solved</option>
           </select>
         </div>
@@ -212,7 +215,7 @@ export default function Library({
                 <span className="solved">
                   <CheckCircle2 size={16} /> Solved
                 </span>
-              ) : history[item.id]?.draft ? (
+              ) : history[item.id]?.draft?.trim() && history[item.id].draft?.trim() !== item.starter.trim() ? (
                 'Resume'
               ) : (
                 'Start'
