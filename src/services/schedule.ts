@@ -13,6 +13,10 @@ export function dayLabel(day: number) {
     day: 'numeric',
   })
 }
+function previousMisses(entry: History[string]) {
+  return entry.misses ?? Math.max(0, (entry.attempts ?? 0) - (entry.solved ? 1 : 0))
+}
+
 export function recordAttempt(
   old: History[string],
   passed: boolean,
@@ -20,12 +24,13 @@ export function recordAttempt(
 ) {
   const state = {
     ...old,
+    misses: previousMisses(old),
     attempts: (old.attempts ?? 0) + 1,
     lastTry: day,
     solved: old.solved || passed,
   }
   if (!passed)
-    return { ...state, stage: -1, due: day, misses: (old.misses ?? 0) + 1 }
+    return { ...state, stage: -1, due: day, misses: state.misses + 1 }
   // Repeating an early success never accelerates the next review.
   if (old.due != null && old.due > day) return { ...state, lastPass: day }
   const stage = Math.min((old.stage ?? -1) + 1, intervals.length - 1)
@@ -44,8 +49,7 @@ export function plan(bank: Exercise[], history: History, day: number) {
     if (!h) continue
     if (h.due != null && h.due > day) upcoming.push(q)
     else if (h.attempts) due.push(q)
-    const misses =
-      h.misses ?? Math.max(0, (h.attempts ?? 0) - (h.solved ? 1 : 0))
+    const misses = previousMisses(h)
     if (misses > 0) {
       const weight =
         Math.min(4, misses) / (1 + Math.max(0, (h.stage ?? -1) + 1))

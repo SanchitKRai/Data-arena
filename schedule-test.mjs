@@ -8,6 +8,9 @@ assert.equal(
     .size,
   132,
 )
+const legacy = { attempts: 4, solved: true }
+assert.equal(recordAttempt(legacy, false, 100).misses, 4)
+assert.equal(recordAttempt(legacy, true, 100).misses, 3)
 let h = {}
 let day = 100
 for (const interval of [1, 3, 7, 14, 30, 30]) {
