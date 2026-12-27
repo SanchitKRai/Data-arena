@@ -38,8 +38,9 @@ export function recordAttempt(
 }
 
 export function plan(bank: Exercise[], history: History, day: number) {
-  // Step 37 is coprime with the 132 exercises. Everyone sees the same daily task.
-  const daily = bank[(day * 37) % bank.length]
+  // Keep the current cadence unless a future bank size shares a factor with 37.
+  const step = bank.length % 37 === 0 ? 1 : 37
+  const daily = bank[(day * step) % bank.length]
   const due: Exercise[] = [],
     upcoming: Exercise[] = []
   const difficulty = new Map<string, number>()

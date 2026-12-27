@@ -8,6 +8,11 @@ assert.equal(
     .size,
   132,
 )
+for (const size of [37, 74, 111]) {
+  const pool = bank.slice(0, size)
+  const rotation = pool.map((_, index) => plan(pool, {}, index).daily.id)
+  assert.equal(new Set(rotation).size, size)
+}
 const legacy = { attempts: 4, solved: true }
 assert.equal(recordAttempt(legacy, false, 100).misses, 4)
 assert.equal(recordAttempt(legacy, true, 100).misses, 3)
