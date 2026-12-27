@@ -239,8 +239,10 @@ export default function Library({
         : { ...current, draft: value },
     })
   }
-  const next =
-    !today && list.find((item) => item.id !== id && !history[item.id]?.solved)
+  // Keep the original track order even if solving removes this item from the filter.
+  const position = track.findIndex((item) => item.id === id)
+  const remaining = list.filter((item) => item.id !== id && !history[item.id]?.solved)
+  const next = !today && (remaining.find((item) => track.indexOf(item) > position) ?? remaining[0])
   const passed =
     result?.checks.length === q.cases.length &&
     result.checks.every((t) => t.passed)
