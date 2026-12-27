@@ -25,13 +25,18 @@ export function evaluateObjectiveAnswer(
     };
   }
 
-  const normalizedUser = trimmed.toLowerCase();
+  const normalize = (value:string) => {
+    const clean = value.trim()
+    if(question.format === 'complete-code') return clean
+    return clean.toLowerCase().replace(/\s*([(),[\]])\s*/g, '$1')
+  }
+  const normalizedUser = normalize(trimmed);
   let isCorrect = false;
 
   if (Array.isArray(question.correctAnswer)) {
-    isCorrect = question.correctAnswer.some(ans => ans.trim().toLowerCase() === normalizedUser);
+    isCorrect = question.correctAnswer.some(ans => normalize(ans) === normalizedUser);
   } else {
-    isCorrect = question.correctAnswer.trim().toLowerCase() === normalizedUser;
+    isCorrect = normalize(question.correctAnswer) === normalizedUser;
   }
 
   const score = isCorrect ? 100 : 0;
@@ -55,376 +60,30 @@ export function evaluateObjectiveAnswer(
   };
 }
 
-// Evaluate Code Submissions with domain-specific rubrics
-// BUG 3: Specialized rubric for Pandas coding vs General Python
-export async function evaluateCodingAnswer(
-  question: Question,
-  userCode: string,
-  userExplanation?: string
-): Promise<StructuredFeedback> {
-  const trimmedCode = (userCode || '').trim();
-
-  // BUG 6: Empty submission guard
-  if (!trimmedCode) {
-    const isPandas = question.domain === 'Pandas';
-    return {
-      isCorrect: false,
-      score: 0,
-      whatWentWell: [],
-      whatWasMissing: ['No code was submitted. Please write an implementation before submitting.'],
-      explanation: question.feedback.explanation,
-      alternativeApproaches: question.feedback.alternativeApproaches,
-      realWorldApplication: question.feedback.realWorldApplication,
-      commonMistakes: question.feedback.commonMistakes,
-      expectedOutput: question.correctAnswer ? String(question.correctAnswer) : 'Working Python implementation',
-      actualOutput: '(No code submitted)',
-      userAnswer: '(Empty submission)',
-      correctedCode: question.feedback.correctedCode,
-      rubricBreakdown: isPandas ? {
-        'Correct Grouping (30%)': { score: 0, maxScore: 30, reason: 'No grouping code provided.' },
-        'Correct Aggregation (25%)': { score: 0, maxScore: 25, reason: 'No aggregation function provided.' },
-        'Correct Sorting (20%)': { score: 0, maxScore: 20, reason: 'No sorting operation provided.' },
-        'Correct Output (15%)': { score: 0, maxScore: 15, reason: 'No output generated.' },
-        'Code Readability (10%)': { score: 0, maxScore: 10, reason: 'Empty submission.' }
-      } : {
-        'Correctness (40%)': { score: 0, maxScore: 40, reason: 'No code submitted.' },
-        'Logic and Reasoning (25%)': { score: 0, maxScore: 25, reason: 'No logic implemented.' },
-        'Code Quality (15%)': { score: 0, maxScore: 15, reason: 'Empty submission.' },
-        'Efficiency (10%)': { score: 0, maxScore: 10, reason: 'N/A' },
-        'Explanation (10%)': { score: 0, maxScore: 10, reason: 'N/A' }
-      }
-    };
-  }
-
-  const testCases: TestCase[] = question.testCases || [];
-  const execResult = await executePythonCode(trimmedCode, testCases);
-
-  let passedTests = 0;
-  const totalTests = testCases.length;
-  const failedCases: { input: string; expected: string; actual: string }[] = [];
-
-  if (execResult.testCaseResults && execResult.testCaseResults.length > 0) {
-    for (const res of execResult.testCaseResults) {
-      if (res.passed) {
-        passedTests++;
-      } else {
-        failedCases.push({
-          input: res.input,
-          expected: res.expected,
-          actual: res.actual
-        });
-      }
-    }
-  } else if (execResult.success && totalTests === 0) {
-    const expected = String(question.correctAnswer).trim();
-    const actual = execResult.output.trim();
-    if (actual.includes(expected)) {
-      passedTests = 1;
-    }
-  }
-
-  const testRatio = totalTests > 0 ? passedTests / totalTests : (execResult.success ? 1 : 0);
-
-  // BUG 3: Domain-specific rubric for Pandas coding
-  if (question.domain === 'Pandas') {
-    return evaluatePandasCodingSubmission(question, trimmedCode, testRatio, passedTests, totalTests, failedCases, execResult, userExplanation);
-  }
-
-  // General Python Coding Rubric:
-  // 1. Correctness: 40 points
-  let correctnessScore = Math.round(testRatio * 40);
-
-  // 2. Logic & Reasoning: 25 points
-  let logicScore = 0;
-  const hasSortingLogic = /sorted\s*\(/.test(trimmedCode) ||
-    /\.sort\s*\(/.test(trimmedCode) ||
-    /(for\s+.*in\s+.*:[\s\S]*for\s+.*in\s+.*:)/i.test(trimmedCode) ||
-    /(while\s+.*:)/i.test(trimmedCode);
-  const isHardcodedSortingReturn = /return\s*\[\s*\(.*(Bob|Alice|Charlie|Y|X)/i.test(trimmedCode) && !hasSortingLogic;
-
-  if (isHardcodedSortingReturn) {
-    // Hardcoded literal return detected without dynamic sorting logic
-    correctnessScore = 0;
-    logicScore = 0;
-  } else if (testRatio === 1) {
-    // Verified by full test case passage: valid logic was proven regardless of syntax variant
-    logicScore = 25;
-  } else {
-    const requiredKeywords = question.rubricKeywords || [];
-    if (requiredKeywords.length > 0) {
-      const matches = requiredKeywords.filter(kw => trimmedCode.includes(kw));
-      logicScore = Math.round((matches.length / requiredKeywords.length) * 25);
-    } else {
-      logicScore = Math.round(testRatio * 25);
-    }
-  }
-
-  // 3. Code Quality: 15 points
-  let codeQualityScore = 0;
-  const hasGoodIndentation = !trimmedCode.includes('\t') && (trimmedCode.includes('    ') || trimmedCode.includes('  '));
-  const hasMeaningfulVars = !trimmedCode.match(/\b(a|b|c|x|y|z)\s*=\s*/g) || trimmedCode.length > 50;
-  const notTooShort = trimmedCode.trim().length > 15;
-  if (notTooShort) codeQualityScore += 5;
-  if (hasGoodIndentation) codeQualityScore += 5;
-  if (hasMeaningfulVars) codeQualityScore += 5;
-
-  // 4. Efficiency: 10 points
-  let efficiencyScore = 10;
-  const nestedLoopMatch = trimmedCode.match(/for\s+.*:\s*[\r\n]+\s+for\s+.*:/);
-  if (nestedLoopMatch) {
-    efficiencyScore = 4;
-  }
-
-  // 5. Explanation: 10 points (Strict: only awarded if user explicitly submitted written explanation)
-  let explanationScore = 0;
-  if (userExplanation && userExplanation.trim().length > 0) {
-    const words = userExplanation.trim().split(/\s+/).filter(Boolean);
-    if (words.length >= 20) {
-      explanationScore = 10;
-    } else if (words.length >= 10) {
-      explanationScore = 7;
-    } else if (words.length >= 4) {
-      explanationScore = 4;
-    } else {
-      explanationScore = 0;
-    }
-  } else {
-    // Strictly 0 marks if no explanation text was submitted by user.
-    // Do NOT award marks for code comments (#) or starter code comments!
-    explanationScore = 0;
-  }
-
-  const totalScore = correctnessScore + logicScore + codeQualityScore + efficiencyScore + explanationScore;
-  const isCorrect = totalScore >= 80;
-  const isPartial = totalScore >= 45 && totalScore < 80;
-
-  const whatWentWell: string[] = [];
-  const whatWasMissing: string[] = [];
-
-  if (correctnessScore >= 32) whatWentWell.push('Passed all primary test cases and verified input contracts.');
-  else whatWasMissing.push(`Failed ${totalTests - passedTests} out of ${totalTests} test cases.`);
-
-  if (logicScore >= 18) whatWentWell.push('Appropriate logical structure and algorithmic flow implemented.');
-  else whatWasMissing.push('Missing key logical operations or optimal data structure selection.');
-
-  if (codeQualityScore >= 12) whatWentWell.push('Clean formatting, readable identifiers, and adherence to style conventions.');
-  else whatWasMissing.push('Code structure could be cleaner with standard indentation and descriptive variable names.');
-
-  if (efficiencyScore === 10) whatWentWell.push('Vectorized / efficient time-complexity execution.');
-  else whatWasMissing.push('Suboptimal complexity: avoid explicit row iteration or nested loops.');
-
-  const rubricBreakdown: Record<string, { score: number; maxScore: number; reason: string }> = {
-    'Correctness (40%)': {
-      score: correctnessScore,
-      maxScore: 40,
-      reason: `${passedTests}/${totalTests} test cases passed.`
-    },
-    'Logic and Reasoning (25%)': {
-      score: logicScore,
-      maxScore: 25,
-      reason: logicScore >= 18 ? 'Strong algorithmic reasoning.' : 'Gaps in logical transformation.'
-    },
-    'Code Quality (15%)': {
-      score: codeQualityScore,
-      maxScore: 15,
-      reason: codeQualityScore >= 12 ? 'Idiomatic code.' : 'Formatting and naming can be improved.'
-    },
-    'Efficiency (10%)': {
-      score: efficiencyScore,
-      maxScore: 10,
-      reason: efficiencyScore === 10 ? 'Optimal computational complexity.' : 'Inefficient traversal detected.'
-    },
-    'Explanation & Documentation (10%)': {
-      score: explanationScore,
-      maxScore: 10,
-      reason: explanationScore >= 7 ? 'Clear rationale.' : 'Brief or missing code reasoning.'
-    }
-  };
-
+// Graded coding rounds use the same test cases as the editor.
+export async function evaluateCodingAnswer(question:Question, code:string):Promise<StructuredFeedback>{
+  const tests = question.testCases || []
+  const result = await executePythonCode(code,tests)
+  if (result.unavailable || !tests.length) throw new Error(result.error || 'No checks available.')
+  const checks = result.testCaseResults || []
+  const passed = checks.filter(t=>t.passed).length
+  const isCorrect = result.success && passed===tests.length
+  const summary = passed+' of '+tests.length+' checks passed.'
   return {
-    isCorrect,
-    isPartial,
-    score: totalScore,
-    whatWentWell,
-    whatWasMissing,
-    explanation: question.feedback.explanation,
-    alternativeApproaches: question.feedback.alternativeApproaches,
-    realWorldApplication: question.feedback.realWorldApplication,
-    commonMistakes: question.feedback.commonMistakes,
-    expectedOutput: question.correctAnswer ? String(question.correctAnswer) : 'Expected test passes',
-    actualOutput: execResult.error ? `Error: ${execResult.error}` : execResult.output,
-    userAnswer: trimmedCode,
-    failedTestCases: failedCases,
-    correctedCode: question.feedback.correctedCode,
-    bugExplanation: question.feedback.bugExplanation,
-    rubricBreakdown
-  };
-}
-
-// BUG 3: Specialized Pandas Coding Evaluator
-function evaluatePandasCodingSubmission(
-  question: Question,
-  userCode: string,
-  testRatio: number,
-  passedTests: number,
-  totalTests: number,
-  failedCases: { input: string; expected: string; actual: string }[],
-  execResult: any,
-  userExplanation?: string
-): StructuredFeedback {
-  // Pandas coding rubric:
-  // - Correct grouping (30%)
-  // - Correct aggregation (25%)
-  // - Correct sorting (20%)
-  // - Correct output (15%)
-  // - Code readability (10%)
-
-  const hasGroupby = /\.groupby\s*\(/i.test(userCode);
-  const groupsOnCategory = /groupby\s*\(\s*(by\s*=\s*)?(\[)?\s*['"]category['"]\s*(\])?\s*\)/i.test(userCode);
-  let groupingScore = 0;
-  if (groupsOnCategory) groupingScore = 30;
-  else if (hasGroupby) groupingScore = 15;
-
-  const hasMean = /\.mean\s*\(/i.test(userCode) || /\.agg\s*\(\s*.*['"]mean['"]/i.test(userCode);
-  const targetsPurchase = /['"]purchase_amount['"]/i.test(userCode) || /['"]amount['"]/i.test(userCode);
-  let aggregationScore = 0;
-  if (hasMean && targetsPurchase) aggregationScore = 25;
-  else if (hasMean) aggregationScore = 14;
-  else if (targetsPurchase) aggregationScore = 10;
-
-  const hasSortValues = /\.sort_values\s*\(/i.test(userCode);
-  const hasDescending = /ascending\s*=\s*False/i.test(userCode) || /ascending\s*=\s*0/i.test(userCode);
-  let sortingScore = 0;
-  if (hasSortValues && hasDescending) sortingScore = 20;
-  else if (hasSortValues) sortingScore = 10;
-
-  let outputScore = Math.round(testRatio * 15);
-  if (testRatio === 0 && execResult.success && userCode.includes('print(result)')) {
-    outputScore = 5;
+    isCorrect, isPartial: !isCorrect && passed>0,
+    score: Math.round(100*passed/tests.length),
+    whatWentWell: passed?[summary]:[],
+    whatWasMissing: isCorrect?[]:[result.error || summary],
+    explanation:question.feedback.explanation,
+    alternativeApproaches:question.feedback.alternativeApproaches,
+    commonMistakes:question.feedback.commonMistakes,
+    realWorldApplication:question.feedback.realWorldApplication,
+    actualOutput:result.error || summary,
+    expectedOutput:'Pass all '+tests.length+' checks.',
+    userAnswer:code,
+    correctedCode:question.feedback.correctedCode,
+    failedTestCases:checks.filter(t=>!t.passed)
   }
-
-  // Detect hardcoded literal solutions that bypass actual data processing on df
-  const hasHardcodedLiterals = /(225(\.0)?|200(\.0)?|150(\.0)?)/.test(userCode);
-  const hasDynamicDfOperation = (
-    /\.groupby\s*\(/.test(userCode) ||
-    /\.pivot_table\s*\(/.test(userCode) ||
-    /\.pivot\s*\(/.test(userCode) ||
-    /\.agg\s*\(/.test(userCode) ||
-    /\.apply\s*\(/.test(userCode) ||
-    /\.transform\s*\(/.test(userCode) ||
-    /df\s*\[\s*['"]category['"]\s*\]/.test(userCode) ||
-    /df\.category/.test(userCode)
-  );
-  const isHardcodedLiteral = hasHardcodedLiterals && !hasDynamicDfOperation;
-
-  if (isHardcodedLiteral) {
-    groupingScore = 0;
-    aggregationScore = 0;
-    sortingScore = 0;
-  } else if (testRatio === 1) {
-    // If all test assertions passed and dynamic operations were performed, award full marks for valid alternative logic
-    groupingScore = groupsOnCategory ? 30 : (hasGroupby || hasDynamicDfOperation ? 30 : 20);
-    aggregationScore = 25;
-    sortingScore = 20;
-    outputScore = 15;
-  }
-
-  let readabilityScore = 10;
-  if (userCode.includes('.iterrows()') || userCode.includes('.itertuples()')) {
-    readabilityScore -= 5;
-  }
-  if (userCode.match(/for\s+.*:\s*[\r\n]+\s+for\s+.*:/)) {
-    readabilityScore -= 5;
-  }
-
-  const totalScore = groupingScore + aggregationScore + sortingScore + outputScore + readabilityScore;
-  const isCorrect = totalScore >= 80;
-  const isPartial = totalScore >= 45 && totalScore < 80;
-
-  const whatWentWell: string[] = [];
-  const whatWasMissing: string[] = [];
-
-  if (isHardcodedLiteral) {
-    whatWasMissing.unshift('Hardcoded answer rejected: Calculations must be performed dynamically on DataFrame df using groupby/aggregation instead of hardcoding literal values.');
-  }
-
-  if (groupingScore === 30) whatWentWell.push('Correctly grouped by category using .groupby("category").');
-  else if (!isHardcodedLiteral) whatWasMissing.push('Missing or invalid grouping clause; use .groupby("category").');
-
-  if (aggregationScore === 25) whatWentWell.push('Isolated purchase_amount and correctly applied .mean() aggregation.');
-  else if (!isHardcodedLiteral) whatWasMissing.push('Ensure you slice the purchase_amount column and aggregate with .mean().');
-
-  if (sortingScore === 20) whatWentWell.push('Correctly chained .sort_values(ascending=False) for descending order.');
-  else if (!isHardcodedLiteral) whatWasMissing.push('Sort descending with .sort_values(ascending=False).');
-
-  if (outputScore === 15) whatWentWell.push(`All ${totalTests} numerical test assertions passed.`);
-  else whatWasMissing.push(`Numerical verification failed (${passedTests}/${totalTests} tests passed).`);
-
-  if (readabilityScore === 10) whatWentWell.push('Idiomatic vectorized Pandas operations without slow row iteration.');
-  else whatWasMissing.push('Avoid explicit row iteration in Pandas.');
-
-  if (userExplanation && userExplanation.trim().length > 20) {
-    whatWentWell.push('Clear accompanying explanation of the Pandas data transformation pipeline.');
-  }
-
-  const rubricBreakdown: Record<string, { score: number; maxScore: number; reason: string }> = {
-    'Correct Grouping (30%)': {
-      score: groupingScore,
-      maxScore: 30,
-      reason: isHardcodedLiteral
-        ? 'Hardcoded values detected: No grouping operation performed on DataFrame df.'
-        : groupingScore === 30
-        ? 'Grouped by category column accurately.'
-        : 'Check groupby key column.'
-    },
-    'Correct Aggregation (25%)': {
-      score: aggregationScore,
-      maxScore: 25,
-      reason: isHardcodedLiteral
-        ? 'Hardcoded values detected: No dynamic aggregation (.mean()) performed.'
-        : aggregationScore === 25
-        ? 'Mean calculated on purchase_amount.'
-        : 'Apply .mean() to target numeric series.'
-    },
-    'Correct Sorting (20%)': {
-      score: sortingScore,
-      maxScore: 20,
-      reason: isHardcodedLiteral
-        ? 'Hardcoded values detected: No dynamic sorting (.sort_values()) performed.'
-        : sortingScore === 20
-        ? 'Values sorted in descending order.'
-        : 'Include ascending=False.'
-    },
-    'Correct Output (15%)': {
-      score: outputScore,
-      maxScore: 15,
-      reason: `${passedTests}/${totalTests} tests verified numerical accuracy.`
-    },
-    'Code Readability (10%)': {
-      score: readabilityScore,
-      maxScore: 10,
-      reason: readabilityScore === 10 ? 'Clean, idiomatic Pandas chain.' : 'Avoid unvectorized loops.'
-    }
-  };
-
-  return {
-    isCorrect,
-    isPartial,
-    score: totalScore,
-    whatWentWell,
-    whatWasMissing,
-    explanation: question.feedback.explanation,
-    alternativeApproaches: question.feedback.alternativeApproaches,
-    realWorldApplication: question.feedback.realWorldApplication,
-    commonMistakes: question.feedback.commonMistakes,
-    expectedOutput: question.correctAnswer ? String(question.correctAnswer) : 'Category mean values sorted descending',
-    actualOutput: execResult.error ? `Error: ${execResult.error}` : execResult.output,
-    userAnswer: userCode,
-    failedTestCases: failedCases,
-    correctedCode: question.feedback.correctedCode,
-    bugExplanation: question.feedback.bugExplanation,
-    rubricBreakdown
-  };
 }
 
 // BUG 3: Question-Specific Evaluation Rubric Router for Open-Ended Answers

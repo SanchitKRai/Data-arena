@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { StructuredFeedback, UserProfile } from '../types';
 import { INTERVIEW_BATTLES } from '../data/interviewBattles';
-import { PythonWorkspace } from './PythonWorkspace';
+import { CodeEditor } from './CodeEditor';
 import { FeedbackDisplay } from './FeedbackDisplay';
 import { evaluateCodingAnswer, evaluateOpenEndedAnswer } from '../services/evaluator';
 import { addXpAndRecordAttempt, logMistake } from '../services/storage';
@@ -66,7 +66,7 @@ export const ArenaInterviewBattle: React.FC<ArenaInterviewBattleProps> = ({
   };
 
   const handleSubmitRound = async () => {
-    if (!activeQuestion || currentFeedback !== null) return;
+    if (isEvaluating || !activeQuestion || currentFeedback !== null) return;
     setIsEvaluating(true);
 
     let feedbackRes: StructuredFeedback;
@@ -74,7 +74,7 @@ export const ArenaInterviewBattle: React.FC<ArenaInterviewBattleProps> = ({
     if (activeQuestion.type === 'live-coding') {
       const mockQ = {
         ...activeQuestion,
-        domain: selectedTrack === 'Data Analyst' ? 'SQL' : 'Machine Learning',
+        domain: 'Python',
         topic: 'Interview Coding Round',
         subtopic: activeQuestion.id,
         difficulty: 'Advanced' as const,
@@ -92,7 +92,7 @@ export const ArenaInterviewBattle: React.FC<ArenaInterviewBattleProps> = ({
         }
       };
 
-      feedbackRes = await evaluateCodingAnswer(mockQ as any, codeInput);
+      try { feedbackRes = await evaluateCodingAnswer(mockQ as any, codeInput); } catch (error) { setIsEvaluating(false); alert(String(error)); return; }
     } else {
       const keywords = activeQuestion.rubricCriteria.map(c => c.name.toLowerCase());
       feedbackRes = evaluateOpenEndedAnswer(
@@ -103,6 +103,10 @@ export const ArenaInterviewBattle: React.FC<ArenaInterviewBattleProps> = ({
       );
     }
 
+    recordRound(feedbackRes,activeQuestion.type === 'live-coding' ? codeInput : textInput)
+  }
+
+  function recordRound(feedbackRes:StructuredFeedback,answer:string){
     setCurrentFeedback(feedbackRes);
     setRoundScores(prev => [...prev, feedbackRes.score]);
     setIsEvaluating(false);
@@ -112,7 +116,7 @@ export const ArenaInterviewBattle: React.FC<ArenaInterviewBattleProps> = ({
       earnedXp,
       feedbackRes.isCorrect,
       Boolean(feedbackRes.isPartial),
-      selectedTrack === 'Data Analyst' ? 'SQL' : 'Machine Learning',
+      activeQuestion.type==='live-coding'?'Python':selectedTrack === 'Data Analyst' ? 'SQL' : 'Machine Learning',
       feedbackRes.score
     );
     onUpdateProfile(updatedProfile);
@@ -123,7 +127,7 @@ export const ArenaInterviewBattle: React.FC<ArenaInterviewBattleProps> = ({
         topic: `${selectedTrack} Interview`,
         subtopic: activeRound.title,
         questionText: activeQuestion.prompt,
-        userAnswer: activeQuestion.type === 'live-coding' ? codeInput : textInput,
+        userAnswer:answer,
         correctSolution: 'Structured response meeting all technical and business rubrics.',
         explanation: feedbackRes.explanation,
         mistakeCategory: activeQuestion.type === 'live-coding' ? 'Syntax error' : 'Incomplete explanation'
@@ -163,11 +167,10 @@ export const ArenaInterviewBattle: React.FC<ArenaInterviewBattleProps> = ({
       const evaluated = evaluateOpenEndedAnswer(
         activeQuestion.prompt,
         allCandidateText,
-        ['variance', 'bias', 'production', 'drift', 'indicator', 'tradeoff', 'risk']
+        activeQuestion.rubricCriteria.map(c=>c.name.toLowerCase()),activeQuestion.rubricCriteria
       );
 
-      setCurrentFeedback(evaluated);
-      setRoundScores(prev => [...prev, evaluated.score]);
+      recordRound(evaluated,allCandidateText)
       setChatMessages([
         ...newChat,
         { sender: 'interviewer', text: 'Thank you. That completes our follow-up cross-examination.' }
@@ -192,13 +195,13 @@ export const ArenaInterviewBattle: React.FC<ArenaInterviewBattleProps> = ({
 
   const finalAvgScore = roundScores.length > 0
     ? Math.round(roundScores.reduce((a, b) => a + b, 0) / roundScores.length)
-    : 82;
+    : 0;
 
   const getVerdict = (score: number) => {
-    if (score >= 88) return { text: 'Strong Hire', color: 'text-emerald-800 border-emerald-300 bg-emerald-50' };
-    if (score >= 75) return { text: 'Hire', color: 'text-[#5546d9] border-[#d8d3f8] bg-[#eeecfb]' };
-    if (score >= 60) return { text: 'Lean Hire', color: 'text-amber-800 border-amber-300 bg-amber-50' };
-    return { text: 'No Hire', color: 'text-rose-800 border-rose-300 bg-rose-50' };
+    if (score >= 88) return { text: 'Strong coverage', color: 'text-emerald-800 border-emerald-300 bg-emerald-50' };
+    if (score >= 75) return { text: 'Good coverage', color: 'text-[#5546d9] border-[#d8d3f8] bg-[#eeecfb]' };
+    if (score >= 60) return { text: 'Review missed concepts', color: 'text-amber-800 border-amber-300 bg-amber-50' };
+    return { text: 'Practice the fundamentals', color: 'text-rose-800 border-rose-300 bg-rose-50' };
   };
 
   const verdict = getVerdict(finalAvgScore);
@@ -280,7 +283,7 @@ export const ArenaInterviewBattle: React.FC<ArenaInterviewBattleProps> = ({
 
             <div className="mt-4 flex items-center justify-center space-x-3 font-mono">
               <span className={`text-sm font-semibold px-4 py-1.5 rounded-lg border ${verdict.color}`}>
-                Verdict: {verdict.text}
+                Practice estimate: {verdict.text}
               </span>
               <span className="text-sm text-[#242434] px-3 py-1.5 rounded-lg bg-[#f8f8f6] border border-[#e4e4e1]">
                 Score: {finalAvgScore} / 100
@@ -370,14 +373,14 @@ export const ArenaInterviewBattle: React.FC<ArenaInterviewBattleProps> = ({
             {/* LIVE CODING */}
             {activeQuestion.type === 'live-coding' && (
               <div className="space-y-3">
-                <PythonWorkspace
+                <CodeEditor
                   key={activeQuestion.id}
-                  challengeTitle={activeQuestion.prompt}
+                  readOnly={isEvaluating || !!currentFeedback}
                   initialCode={codeInput || activeQuestion.starterCode || '# Write interview solution here\n'}
                   starterCode={activeQuestion.starterCode}
                   testCases={activeQuestion.testCases}
                   onCodeChange={setCodeInput}
-                  height="420px"
+
                 />
               </div>
             )}
@@ -456,7 +459,7 @@ export const ArenaInterviewBattle: React.FC<ArenaInterviewBattleProps> = ({
               <div className="mt-4 flex justify-end">
                 <button
                   onClick={handleSubmitRound}
-                  disabled={isEvaluating}
+                  disabled={isEvaluating || (activeQuestion.type==='live-coding' ? !codeInput.trim() || codeInput.trim()===activeQuestion.starterCode?.trim() : !textInput.trim())}
                   className="px-5 py-2 rounded-lg bg-[#5546d9] hover:bg-[#483bc2] text-white font-medium text-xs transition-colors cursor-pointer disabled:opacity-50 shadow-sm"
                 >
                   {isEvaluating ? 'Evaluating...' : 'Submit Round'}

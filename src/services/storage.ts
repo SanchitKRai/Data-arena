@@ -26,9 +26,9 @@ export const ALL_DOMAINS: SkillDomain[] = [
 ];
 
 export const INITIAL_PROFILE: UserProfile = {
-  xp: 150,
+  xp: 0,
   rank: 'Beginner',
-  streak: 1,
+  streak: 0,
   lastActiveDate: new Date().toISOString().split('T')[0],
   totalAttempted: 0,
   totalCorrect: 0,
@@ -43,7 +43,7 @@ export const INITIAL_PROFILE: UserProfile = {
     Statistics: { attempted: 0, correct: 0, scoreSum: 0 },
     'Machine Learning': { attempted: 0, correct: 0, scoreSum: 0 }
   },
-  unlockedAchievements: ['first_step'],
+  unlockedAchievements: [],
   interviewHistory: []
 };
 
@@ -52,7 +52,7 @@ export const INITIAL_SETTINGS: AppSettings = {
   apiKey: '',
   soundFx: true,
   codeTheme: 'dark',
-  timerEnabled: true
+  timerEnabled: false
 };
 
 export function getStoredProfile(): UserProfile {
@@ -104,7 +104,7 @@ export function addXpAndRecordAttempt(
   const today = new Date().toISOString().split('T')[0];
 
   // Update streak
-  let newStreak = current.streak;
+  let newStreak = current.streak || 1;
   if (current.lastActiveDate !== today) {
     const lastDate = new Date(current.lastActiveDate);
     const currentDate = new Date(today);
@@ -135,6 +135,7 @@ export function addXpAndRecordAttempt(
   };
 
   const achievements = [...current.unlockedAchievements];
+  if (!achievements.includes('first_step')) achievements.push('first_step');
   if (newTotalAttempted >= 10 && !achievements.includes('ten_drills')) {
     achievements.push('ten_drills');
   }

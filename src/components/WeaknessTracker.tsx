@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MistakeLogItem, MistakeCategory, UserProfile } from '../types';
-import { updateMistakeStatus, deleteMistake, addXpAndRecordAttempt } from '../services/storage';
+import { updateMistakeStatus, deleteMistake } from '../services/storage';
 import { 
   History, 
   Trash2, 
@@ -58,35 +58,10 @@ export const WeaknessTracker: React.FC<WeaknessTrackerProps> = ({
   };
 
   const handleSubmitRevision = () => {
-    if (!activeRevisionItem) return;
-
-    const words = revisionAnswer.trim().split(/\s+/).filter(Boolean);
-    const passed = words.length >= 8 && !revisionAnswer.toLowerCase().includes('idk');
-
-    if (passed) {
-      updateMistakeStatus(activeRevisionItem.id, 'Mastered');
-      setRevisionFeedback({
-        passed: true,
-        message: 'Mastery confirmed. Concept marked as Mastered.'
-      });
-
-      const { profile: updatedProfile } = addXpAndRecordAttempt(
-        20,
-        true,
-        false,
-        'Python',
-        100
-      );
-      onUpdateProfile(updatedProfile);
-      onRefreshMistakes();
-    } else {
-      updateMistakeStatus(activeRevisionItem.id, 'Reviewing');
-      setRevisionFeedback({
-        passed: false,
-        message: 'Incomplete explanation. Elaborate more on the technical mechanics.'
-      });
-      onRefreshMistakes();
-    }
+    if (!activeRevisionItem || !revisionAnswer.trim()) return
+    updateMistakeStatus(activeRevisionItem.id,'Reviewing')
+    setRevisionFeedback({passed:false,message:activeRevisionItem.explanation})
+    onRefreshMistakes()
   };
 
   return (
@@ -99,7 +74,7 @@ export const WeaknessTracker: React.FC<WeaknessTrackerProps> = ({
           </div>
           <div>
             <span className="text-[10px] font-mono text-[#5546d9] uppercase tracking-widest font-semibold block">
-              SPACED REPETITION
+              SELF-REVIEW
             </span>
             <h2 className="text-lg font-semibold text-[#242434]">Weakness Tracker</h2>
             <p className="text-xs text-[#6c6c7a] mt-0.5">
@@ -181,9 +156,7 @@ export const WeaknessTracker: React.FC<WeaknessTrackerProps> = ({
               Question Context:
             </span>
             <p className="text-[#242434] mb-2 font-sans">{activeRevisionItem.questionText}</p>
-            <p className="text-[#6c6c7a] text-[11px]">
-              <span className="font-semibold text-[#242434]">Correct solution:</span> {activeRevisionItem.correctSolution}
-            </p>
+            {revisionFeedback && <pre className="whitespace-pre-wrap">{activeRevisionItem.correctSolution}</pre>}
           </div>
 
           <div className="space-y-2">
@@ -213,13 +186,18 @@ export const WeaknessTracker: React.FC<WeaknessTrackerProps> = ({
                 onClick={() => setActiveRevisionItem(null)}
                 className="px-3 py-1.5 rounded-lg bg-white border border-[#e4e4e1] text-[#6c6c7a] text-xs font-mono hover:bg-[#f8f8f6] cursor-pointer"
               >
-                Cancel
+                {revisionFeedback?'Keep reviewing':'Cancel'}
               </button>
               <button
-                onClick={handleSubmitRevision}
+                disabled={!revisionAnswer.trim()} onClick={()=>{
+                  if(!revisionFeedback) return handleSubmitRevision()
+                  updateMistakeStatus(activeRevisionItem.id,'Mastered')
+                  setActiveRevisionItem(null)
+                  onRefreshMistakes()
+                }}
                 className="px-4 py-1.5 rounded-lg bg-[#5546d9] hover:bg-[#483bc2] text-white font-medium text-xs font-mono cursor-pointer shadow-sm"
               >
-                Verify Mastery
+                {revisionFeedback?'Mark as mastered':'Compare answer'}
               </button>
             </div>
           </div>
@@ -324,7 +302,7 @@ export const WeaknessTracker: React.FC<WeaknessTrackerProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between pt-1 font-mono text-[10px] text-[#6c6c7a]">
-                      <span>Reviews completed: {item.reviewCount}</span>
+                      <span>Repeat mistakes: {item.reviewCount}</span>
                       <button
                         onClick={() => {
                           deleteMistake(item.id);
