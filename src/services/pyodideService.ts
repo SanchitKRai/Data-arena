@@ -269,8 +269,8 @@ class PyodideService {
         const csvContent = Papa.unparse(ds.data);
         let safeName = 'dataset.csv';
         if (ds.id === 'healthcare-patients') safeName = 'patients.csv';
-        else if (ds.id === 'ecommerce-transactions') safeName = 'ecommerce.csv';
-        else if (ds.id === 'telco-churn') safeName = 'telco_churn.csv';
+        else if (ds.id === 'ecommerce-orders') safeName = 'ecommerce.csv';
+        else if (ds.id === 'saas-churn') safeName = 'telco_churn.csv';
 
         this.writeFile(safeName, csvContent);
       }

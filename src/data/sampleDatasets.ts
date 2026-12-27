@@ -1,4 +1,4 @@
-import { Dataset } from '../types';
+import type { Dataset } from '../types';
 
 export const HEALTHCARE_DATASET: Dataset = {
   id: 'healthcare-patients',

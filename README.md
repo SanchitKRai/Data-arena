@@ -1,3 +1,9 @@
+# Data Arena v02
+
+See [the v02 release notes](VERSION-02.md) for setup, testing, changes and the beta checklist. The previous README below describes v01.
+
+---
+
 # Data-arena — DATA SKILLS ARENA
 
 > **Don't just learn data. Prove you can work with it.**

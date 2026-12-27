@@ -1,4 +1,4 @@
-import { Question } from '../types';
+import type { Question } from '../types';
 
 export const REVISION_QUESTIONS: Question[] = [
   // ----------------------------------------------------
@@ -47,7 +47,7 @@ features = [1.5, 2.8, 3.2]
 data_cache[features] = "Cluster_A"
 print(data_cache)`,
     options: [
-      { id: 'opt-a', label: 'A', text: 'Lists are mutable and therefore unhashable; dictionary keys must be hashable immutable objects.' },
+      { id: 'opt-a', label: 'A', text: 'Lists are mutable and therefore unhashable; dictionary keys must be hashable.' },
       { id: 'opt-b', label: 'B', text: 'Dictionary keys cannot store floating point values.' },
       { id: 'opt-c', label: 'C', text: 'Square brackets cannot be used for dictionary element assignment.' },
       { id: 'opt-d', label: 'D', text: 'The dictionary must be initialized with default keys before assignment.' }
@@ -338,7 +338,7 @@ df['age'] = df['age'].dropna().median()`,
     difficulty: 'Intermediate',
     format: 'write-code',
     rubricType: 'pandas',
-    prompt: 'Calculate the mean purchase amount grouped by category from DataFrame df, sorted in descending order.',
+    prompt: 'Assign the mean purchase amount per category to result as a Series indexed by category, sorted highest mean first.',
     datasetInfo: {
       name: 'df (In-memory Pandas DataFrame)',
       columns: ['category (object)', 'purchase_amount (int64)'],
@@ -478,7 +478,7 @@ print(result)`
     subtopic: 'Correlation and Heatmaps',
     difficulty: 'Intermediate',
     format: 'predict-output',
-    prompt: 'In a Seaborn correlation heatmap (`sns.heatmap(df.corr(), annot=True)`), what value is guaranteed to appear along the main diagonal from top-left to bottom-right?',
+    prompt: 'In a Seaborn correlation heatmap (`sns.heatmap(df.corr(), annot=True)`), for numeric columns with nonzero variance and sufficient data, what value is expected to appear along the main diagonal from top-left to bottom-right?',
     correctAnswer: ['1', '1.0', '1.00'],
     hints: [
       'What is the correlation of any feature with itself? (e.g. Pearson correlation between X and X)',
@@ -598,7 +598,7 @@ print(len(pairs))`,
     subtopic: 'Reshaping',
     difficulty: 'Beginner',
     format: 'predict-output',
-    prompt: 'In NumPy, what does passing `-1` as a dimension in `.reshape()` signify?',
+    prompt: 'What shape does this code print? Give a (rows, columns) tuple.',
     codeSnippet: `import numpy as np
 arr = np.arange(12)  # [0, 1, ..., 11]
 reshaped = arr.reshape(3, -1)

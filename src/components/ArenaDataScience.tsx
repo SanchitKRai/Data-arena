@@ -211,10 +211,10 @@ export const ArenaDataScience: React.FC<ArenaDataScienceProps> = ({
           {!taskFeedbacks[currentTask.id] && (
             <div className="mt-4 flex justify-end">
               <button
-                onClick={() => handleEvaluateTask(currentTask.id)}
+                disabled={!userAnswers[currentTask.id]?.trim()} onClick={() => handleEvaluateTask(currentTask.id)}
                 className="px-5 py-2 rounded-lg bg-[#5546d9] hover:bg-[#483bc2] text-white font-medium text-xs transition-colors cursor-pointer shadow-sm"
               >
-                Submit Analysis
+                Get rubric estimate
               </button>
             </div>
           )}

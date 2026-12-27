@@ -5,7 +5,7 @@ import { DatasetViewer } from './DatasetViewer';
 import { PythonWorkspace } from './PythonWorkspace';
 import { FeedbackDisplay } from './FeedbackDisplay';
 import { addXpAndRecordAttempt, logMistake } from '../services/storage';
-import { executeSqlOnDataset } from '../services/codeRunner';
+import { matchesRows, executeSqlOnDataset } from '../services/sql';
 import { BUILT_IN_DATASETS } from '../data/sampleDatasets';
 import { 
   BarChart2, 
@@ -36,6 +36,7 @@ export const ArenaDataAnalyst: React.FC<ArenaDataAnalystProps> = ({
   const activeTask = activeChallenge.tasks[activeTaskIndex];
   const dataset = BUILT_IN_DATASETS.find(d => d.id === activeChallenge.datasetId) || BUILT_IN_DATASETS[0];
 
+  const filename = dataset.id==='healthcare-patients'?'patients.csv':dataset.id==='ecommerce-orders'?'ecommerce.csv':'telco_churn.csv'
   const handleTaskAnswerChange = (taskId: string, val: string) => {
     setAnswers(prev => ({ ...prev, [taskId]: val }));
   };
@@ -65,46 +66,18 @@ export const ArenaDataAnalyst: React.FC<ArenaDataAnalystProps> = ({
       }
     } else if (task.type === 'sql') {
       const sqlRes = executeSqlOnDataset(userVal, dataset.data, 'dataset');
-      const hasRequiredSnippets = task.expectedQuerySnippet
-        ? task.expectedQuerySnippet.every(s => userVal.toUpperCase().includes(s.toUpperCase()))
-        : true;
-
-      if (sqlRes.success && hasRequiredSnippets && sqlRes.data.length > 0) {
-        isCorrect = true;
-        score = 100;
-        whatWentWell.push(`Valid SQL execution returning ${sqlRes.rowCount} grouped rows.`);
-        whatWentWell.push('Included mandatory aggregations and clauses.');
-      } else if (sqlRes.success) {
-        isCorrect = false;
-        score = 60;
-        whatWentWell.push('Query ran without syntax errors.');
-        whatWasMissing.push('Query output missed required grouping fields or filters.');
-      } else {
-        isCorrect = false;
-        score = 20;
-        whatWasMissing.push(`SQL Error: ${sqlRes.error || 'Failed query execution'}`);
-      }
+      const reference=executeSqlOnDataset(task.starterCode || '', dataset.data)
+      isCorrect=matchesRows(sqlRes,reference,task.id==='t-3')
+      score=isCorrect?100:0
+      if(isCorrect) whatWentWell.push('All result rows match the reference query.')
+      else whatWasMissing.push(sqlRes.error || 'Check grouping, column order, filters and rounding. Expected '+reference.rowCount+' rows, got '+sqlRes.rowCount+'.')
     } else {
-      const words = userVal.split(/\s+/).filter(Boolean);
-      const wordCount = words.length;
-      if (wordCount >= 30) {
-        score = 90;
-        isCorrect = true;
-        whatWentWell.push('Comprehensive observations addressing root causes.');
-        whatWentWell.push('Actionable recommendations suitable for stakeholders.');
-      } else if (wordCount >= 15) {
-        score = 65;
-        isCorrect = false;
-        whatWentWell.push('Identified primary pattern.');
-        whatWasMissing.push('Provide at least 3 concrete observations with operational remedies.');
-      } else {
-        score = 30;
-        isCorrect = false;
-        whatWasMissing.push('Response is too brief. Elaborate on clinical/business impacts.');
-      }
+      // Reflections are self-reviewed and excluded from XP and accuracy.
+      setFeedbacks(prev=>({...prev,[taskId]:{isCorrect:false,score:0,whatWentWell:[],whatWasMissing:[],explanation:task.explanation}}))
+      return
     }
-
     const taskFeedback: StructuredFeedback = {
+      correctedCode:task.starterCode,
       isCorrect,
       isPartial: !isCorrect && score >= 50,
       score,
@@ -145,7 +118,9 @@ export const ArenaDataAnalyst: React.FC<ArenaDataAnalystProps> = ({
     if (activeTaskIndex < activeChallenge.tasks.length - 1) {
       setActiveTaskIndex(prev => prev + 1);
     } else {
-      const scores = Object.values(feedbacks).map(f => f.score);
+      const missing=activeChallenge.tasks.findIndex(t=>!feedbacks[t.id])
+      if(missing>=0){setActiveTaskIndex(missing);return}
+      const scores=activeChallenge.tasks.filter(t=>t.type!=='analysis').map(t=>feedbacks[t.id].score);
       const avg = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 80;
       setOverallScore(avg);
     }
@@ -252,12 +227,12 @@ export const ArenaDataAnalyst: React.FC<ArenaDataAnalystProps> = ({
         </div>
 
         {analystToolMode === 'sql' ? (
-          <DatasetViewer currentDatasetId={activeChallenge.datasetId} />
+          <DatasetViewer key={dataset.id} currentDatasetId={activeChallenge.datasetId} />
         ) : (
           <PythonWorkspace
             key={activeChallenge.id}
-            initialCode={`import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Loaded ${activeChallenge.datasetId === 'healthcare-patients' ? 'patients.csv' : 'dataset.csv'}\ndf = pd.read_csv("${activeChallenge.datasetId === 'healthcare-patients' ? 'patients.csv' : 'dataset.csv'}")\nprint("Dataset rows & columns:", df.shape)\nprint(df.head())\n`}
-            datasetFilename={activeChallenge.datasetId === 'healthcare-patients' ? 'patients.csv' : 'dataset.csv'}
+            initialCode={`import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Loaded ${filename}\ndf = pd.read_csv("${filename}")\nprint("Dataset rows & columns:", df.shape)\nprint(df.head())\n`}
+            datasetFilename={filename}
             height="460px"
           />
         )}
@@ -302,7 +277,7 @@ export const ArenaDataAnalyst: React.FC<ArenaDataAnalystProps> = ({
               <label className="block text-[11px] font-mono uppercase text-[#6c6c7a] mb-1 font-medium">Answer Value / Category:</label>
               <input
                 type="text"
-                value={answers[activeTask.id] || ''}
+                disabled={!!feedbacks[activeTask.id]} value={answers[activeTask.id] || ''}
                 onChange={(e) => handleTaskAnswerChange(activeTask.id, e.target.value)}
                 placeholder="e.g. 2 or 40 to 65"
                 className="w-full bg-white border border-[#e4e4e1] rounded-lg p-2.5 text-xs font-mono text-[#242434] placeholder-[#92929e] focus:outline-none focus:border-[#5546d9]"
@@ -317,7 +292,7 @@ export const ArenaDataAnalyst: React.FC<ArenaDataAnalystProps> = ({
               </label>
               <textarea
                 rows={4}
-                value={answers[activeTask.id] !== undefined ? answers[activeTask.id] : (activeTask.starterCode || '')}
+                disabled={!!feedbacks[activeTask.id]} value={answers[activeTask.id] || ''}
                 onChange={(e) => handleTaskAnswerChange(activeTask.id, e.target.value)}
                 className="w-full bg-white border border-[#e4e4e1] rounded-lg p-2.5 text-xs font-mono text-[#242434] placeholder-[#92929e] focus:outline-none focus:border-[#5546d9]"
               />
@@ -331,7 +306,7 @@ export const ArenaDataAnalyst: React.FC<ArenaDataAnalystProps> = ({
               </label>
               <textarea
                 rows={4}
-                value={answers[activeTask.id] || ''}
+                disabled={!!feedbacks[activeTask.id]} value={answers[activeTask.id] || ''}
                 onChange={(e) => handleTaskAnswerChange(activeTask.id, e.target.value)}
                 placeholder="1. Metric observation and root cause...&#10;2. Data quality observation...&#10;3. Operational remediation..."
                 className="w-full bg-white border border-[#e4e4e1] rounded-lg p-2.5 text-xs text-[#242434] leading-relaxed placeholder-[#92929e] focus:outline-none focus:border-[#5546d9]"
@@ -343,17 +318,21 @@ export const ArenaDataAnalyst: React.FC<ArenaDataAnalystProps> = ({
           {!feedbacks[activeTask.id] && (
             <div className="mt-4 flex justify-end">
               <button
-                onClick={() => handleEvaluateTask(activeTask.id)}
+                disabled={!answers[activeTask.id]?.trim()} onClick={() => handleEvaluateTask(activeTask.id)}
                 className="px-5 py-2 rounded-lg bg-[#5546d9] hover:bg-[#483bc2] text-white font-medium text-xs transition-colors cursor-pointer shadow-sm"
               >
-                Verify Task Solution
+                {activeTask.type==='analysis'?'Compare with example':'Verify Task Solution'}
               </button>
             </div>
           )}
         </div>
 
         {/* Feedback Display */}
-        {feedbacks[activeTask.id] && (
+        {feedbacks[activeTask.id] && activeTask.type==='analysis' && <div className="mt-4 space-y-3 text-sm">
+          <strong>Self-review · ungraded</strong><p>{activeTask.explanation}</p>
+          <button className="primary" onClick={handleNextTask}>Finish remaining tasks or view score</button>
+        </div>}
+        {feedbacks[activeTask.id] && activeTask.type!=='analysis' && (
           <FeedbackDisplay
             feedback={feedbacks[activeTask.id]}
             onNext={handleNextTask}

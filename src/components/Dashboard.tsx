@@ -161,7 +161,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <div className="h-[4px] w-full bg-[#eeecfb] rounded-[2px] overflow-hidden">
                 <div
                   className="h-full bg-[#5546d9] rounded-[2px] transition-all duration-500"
-                  style={{ width: `${Math.max(6, xpProgressPct)}%` }}
+                  style={{ width: `${xpProgressPct}%` }}
                 />
               </div>
             </div>
@@ -334,7 +334,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </div>
 
             <p className="text-[13px] text-[#6c6c7a] leading-relaxed mb-6">
-              Every incorrect answer or missed edge case is cataloged here for spaced repetition. We don’t just repeat questions—we generate concept variations until mastery is proven.
+              Review missed questions and mark topics as mastered when you are ready.
             </p>
 
             {/* Clean Slate State or Mistake List */}

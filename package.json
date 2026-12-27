@@ -1,12 +1,16 @@
 {
   "name": "data-skills-arena",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node prepare.mjs",
+    "prebuild": "node prepare.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "node audit.mjs",
+    "smoke": "node smoke.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -29,6 +33,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "autoprefixer": "^10.6.2",
     "oxlint": "^1.90.0",
+    "playwright-core": "^1.66.1",
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",

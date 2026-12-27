@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AppSettings, UserProfile } from '../types';
 import { saveSettings, saveProfile, INITIAL_PROFILE } from '../services/storage';
-import { X, Key, Sliders, Volume2, Clock, Trash2, Check } from 'lucide-react';
+import { X, Sliders, Clock, Trash2, Check } from 'lucide-react';
 
 interface SettingsModalProps {
   settings: AppSettings;
@@ -18,9 +18,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onSave,
   onProfileReset
 }) => {
-  const [provider, setProvider] = useState<'local' | 'gemini' | 'openai'>(settings.aiProvider);
-  const [apiKey, setApiKey] = useState<string>(settings.apiKey || '');
-  const [soundFx, setSoundFx] = useState<boolean>(settings.soundFx);
   const [timerEnabled, setTimerEnabled] = useState<boolean>(settings.timerEnabled);
   const [savedSuccess, setSavedSuccess] = useState<boolean>(false);
 
@@ -29,9 +26,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const handleSave = () => {
     const updated: AppSettings = {
       ...settings,
-      aiProvider: provider,
-      apiKey: apiKey.trim(),
-      soundFx,
+      aiProvider: 'local', apiKey: '',
       timerEnabled
     };
     saveSettings(updated);
@@ -44,7 +39,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   };
 
   const handleResetProgress = () => {
-    if (confirm('Are you sure you want to reset all XP, streak, rank, and weakness history? This action is permanent.')) {
+    if (confirm('Are you sure you want to reset Python path drafts, all XP, streak, rank, and weakness history? This action is permanent.')) {
+      localStorage.removeItem('arena_path_v2');
       saveProfile(INITIAL_PROFILE);
       localStorage.removeItem('data_arena_mistakes_v1');
       onProfileReset(INITIAL_PROFILE);
@@ -69,64 +65,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </div>
 
         <div className="space-y-4 mt-4 text-xs font-mono">
-          {/* AI Evaluator Provider */}
           <div>
-            <label className="block text-[#6c6c7a] mb-1 text-[11px] uppercase font-medium">
-              Evaluation Engine
-            </label>
-            <select
-              value={provider}
-              onChange={(e) => setProvider(e.target.value as any)}
-              className="w-full bg-white border border-[#e4e4e1] rounded-md p-2 text-[#242434] focus:outline-none focus:border-[#5546d9] cursor-pointer"
-            >
-              <option value="local">Deterministic Rubric Engine (Offline)</option>
-              <option value="gemini">Google Gemini API (Custom Key)</option>
-              <option value="openai">OpenAI API (Custom Key)</option>
-            </select>
-            <p className="text-[10px] text-[#6c6c7a] mt-1 font-sans">
-              The built-in deterministic rubric engine operates offline with zero external dependencies.
-            </p>
-          </div>
-
-          {/* Optional API Key */}
-          {provider !== 'local' && (
-            <div>
-              <label className="block text-[#6c6c7a] mb-1 text-[11px] uppercase flex items-center gap-1.5 font-medium">
-                <Key className="w-3 h-3 text-[#6c6c7a]" />
-                {provider === 'gemini' ? 'Gemini API Key' : 'OpenAI API Key'}
-              </label>
-              <input
-                type="password"
-                placeholder={provider === 'gemini' ? 'AIzaSy...' : 'sk-...'}
-                value={apiKey}
-                onChange={(e) => setApiKey(e.target.value)}
-                className="w-full bg-white border border-[#e4e4e1] rounded-md p-2 text-[#242434] font-mono focus:outline-none focus:border-[#5546d9]"
-              />
-              <p className="text-[10px] text-[#6c6c7a] mt-1 font-sans">
-                Stored locally in browser storage only.
-              </p>
-            </div>
-          )}
-
-          {/* Toggles */}
-          <div className="space-y-2 pt-2 border-t border-[#e4e4e1]">
-            <label className="flex items-center justify-between cursor-pointer py-1">
-              <span className="flex items-center space-x-2 text-[#242434]">
-                <Volume2 className="w-3.5 h-3.5 text-[#6c6c7a]" />
-                <span>Audio Feedback</span>
-              </span>
-              <input
-                type="checkbox"
-                checked={soundFx}
-                onChange={(e) => setSoundFx(e.target.checked)}
-                className="w-3.5 h-3.5 rounded border-[#e4e4e1] text-[#5546d9] focus:ring-0 cursor-pointer accent-[#5546d9]"
-              />
-            </label>
-
             <label className="flex items-center justify-between cursor-pointer py-1">
               <span className="flex items-center space-x-2 text-[#242434]">
                 <Clock className="w-3.5 h-3.5 text-[#6c6c7a]" />
-                <span>Countdown Timers</span>
+                <span>Time new revision sessions</span>
               </span>
               <input
                 type="checkbox"

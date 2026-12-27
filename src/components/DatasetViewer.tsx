@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import Papa from 'papaparse';
 import { Dataset, DatasetColumn } from '../types';
 import { BUILT_IN_DATASETS } from '../data/sampleDatasets';
-import { executeSqlOnDataset, SqlExecutionResult } from '../services/codeRunner';
+import { executeSqlOnDataset, SqlExecutionResult } from '../services/sql';
 import { Database, Upload, Play, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 
 interface DatasetViewerProps {

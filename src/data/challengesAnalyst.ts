@@ -1,4 +1,4 @@
-import { AnalystChallenge } from '../types';
+import type { AnalystChallenge } from '../types';
 
 export const ANALYST_CHALLENGES: AnalystChallenge[] = [
   // ----------------------------------------------------
@@ -40,7 +40,7 @@ Your mission is to perform a systematic data quality audit and generate clinical
       },
       {
         id: 't-3',
-        instruction: '3. Data Manipulation (SQL): Write an SQL query to calculate the average glucose reading for each BloodGroup, ordered by average glucose in descending order. (Exclude NULL blood groups or glucose values)',
+        instruction: '3. Data Manipulation (SQL): Write an SQL query to calculate the average glucose reading for each BloodGroup, ordered by average glucose in descending order. Use the raw rows, excluding NULL groups and readings. Return BloodGroup then the average rounded to one decimal.',
         type: 'sql',
         starterCode: `SELECT BloodGroup, ROUND(AVG(Glucose), 1) AS avg_glucose
 FROM dataset
@@ -76,7 +76,7 @@ ORDER BY avg_glucose DESC`,
           'Highlighted data capture failure: missing glucose in diabetes diagnoses poses severe patient safety risks',
           'Recommended automated alerting protocol or triage re-screening for Type 2 Diabetes patients over age 60'
         ],
-        explanation: 'Executive medical observations must be evidence-backed: 1) Patients with glucose above 200 mg/dL average 8.3 days inpatient vs 2.4 days for normal glucose. 2) 3 critical diabetic patients had missing intake glucose, indicating an urgent triage protocol fix. 3) Geriatric diabetes patients (age > 65) represent 100% of the Critical and Transferred escalations.'
+        explanation: 'P105 and P119 have critical outcomes and missing glucose values. Check missing fields before comparing groups. P101 and P107 are duplicated. Remove duplicate rows for patient summaries. Compare length of stay by outcome and report sample sizes before drawing conclusions.'
       }
     ],
     businessOutcome: 'Identified 2 redundant rows, flagged 5 unrecorded critical vitals, and provided data-driven triage recommendations that can reduce inpatient stays by up to 2.1 days.'
@@ -97,7 +97,7 @@ You are tasked with querying the transaction records, computing the Return Rate 
     tasks: [
       {
         id: 'e-1',
-        instruction: '1. SQL Query: Write an SQL query to retrieve total revenue and total returned orders for each Category.',
+        instruction: '1. SQL Query: Write an SQL query to retrieve Category, gross revenue (sum of Amount, rounded to two decimals) and count of returned orders, in that column order.',
         type: 'sql',
         starterCode: `SELECT 
     Category,
@@ -164,7 +164,7 @@ Analyze usage hours, support ticket spikes, and subscription plan tiers to estab
     tasks: [
       {
         id: 's-1',
-        instruction: '1. SQL Window / Aggregate: Write an SQL query to calculate the average SupportTickets and average UsageHoursMonthly for Churned vs Retained customers.',
+        instruction: '1. SQL Window / Aggregate: Write an SQL query to calculate Churned, user count, average SupportTickets and average UsageHoursMonthly, in that order. Group by Churned and round both averages to one decimal.',
         type: 'sql',
         starterCode: `SELECT 
     Churned,
@@ -201,7 +201,7 @@ GROUP BY Churned`,
           'Flagged early tenure (months 1-6) as the highest risk window requiring white-glove onboarding',
           'Proposed specific automated action: trigger proactive CSM outreach call or technical onboarding audit'
         ],
-        explanation: 'Data clearly shows customers who experience >= 5 support tickets within their first 6 months accompanied by under 20 usage hours have an 85%+ churn probability. An automated alert at ticket #4 allows timely customer intervention.'
+        explanation: 'Try flagging accounts with at least five support tickets and fewer than 20 usage hours. Check how many churned customers this misses and validate on another cohort before using it.'
       }
     ],
     businessOutcome: 'Delivered an actionable early-warning customer health scorecard preventing preventable MRR churn.'

@@ -3,9 +3,17 @@ import { Question, StructuredFeedback, UserProfile, MistakeCategory, SkillDomain
 import { REVISION_QUESTIONS } from '../data/questionsRevision';
 import { evaluateObjectiveAnswer, evaluateCodingAnswer, evaluateOpenEndedAnswer } from '../services/evaluator';
 import { addXpAndRecordAttempt, logMistake } from '../services/storage';
-import { pyodideService } from '../services/pyodideService';
+import {getStoredSettings} from '../services/storage'
+function shuffle<T>(items:T[]){
+  const copy = [...items]
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1))
+    ;[copy[i],copy[j]]=[copy[j],copy[i]]
+  }
+  return copy
+}
 import { FeedbackDisplay } from './FeedbackDisplay';
-import { PythonWorkspace } from './PythonWorkspace';
+import { CodeEditor } from './CodeEditor';
 import { 
   Zap, 
   Clock, 
@@ -42,10 +50,10 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
   onUpdateProfile,
   onMistakeLogged
 }) => {
-  const [sessionLength, setSessionLength] = useState<number>(10);
+  const [sessionLength, setSessionLength] = useState<number>(5);
   const [selectedDifficulty, setSelectedDifficulty] = useState<DifficultyLevel | 'All'>('All');
   const [selectedDomain, setSelectedDomain] = useState<SkillDomain | 'All'>('All');
-  const [timerEnabled, setTimerEnabled] = useState<boolean>(true);
+  const [timerEnabled, setTimerEnabled] = useState(()=>getStoredSettings().timerEnabled);
   const [sessionActive, setSessionActive] = useState<boolean>(false);
 
   const [sessionQuestions, setSessionQuestions] = useState<Question[]>([]);
@@ -62,19 +70,14 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
   const [isEvaluating, setIsEvaluating] = useState<boolean>(false);
   const [validationWarning, setValidationWarning] = useState<string | null>(null);
 
-  // BUG 4 & BUG 5: Pyodide state tracking to pause countdown during initialization
-  const [runtimeState, setRuntimeState] = useState(pyodideService.getRuntimeState());
-  const [packageStates, setPackageStates] = useState(pyodideService.getPackageStates());
-
-  useEffect(() => {
-    const unRuntime = pyodideService.subscribeRuntimeState((st) => setRuntimeState(st));
-    const unPackages = pyodideService.subscribePackageStates((ps) => setPackageStates(ps));
-    return () => {
-      unRuntime();
-      unPackages();
-    };
-  }, []);
-
+  const [summary,setSummary]=useState<{correct:number,total:number}|null>(null)
+  const [correct,setCorrect]=useState(0)
+  const active=React.useRef(false)
+  useEffect(()=>{active.current=true;return ()=>{active.current=false}},[])
+  useEffect(()=>{
+    if(feedback) document.getElementById('result')?.scrollIntoView({block:'start'})
+    else if(sessionActive) window.scrollTo(0,0)
+  },[feedback,sessionActive,currentIndex])
   const filteredPool = useMemo(() => {
     return REVISION_QUESTIONS.filter(q => {
       const matchDiff = selectedDifficulty === 'All' || q.difficulty === selectedDifficulty;
@@ -85,19 +88,14 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
 
   const currentQ = sessionQuestions[currentIndex];
 
-  // BUG 4: Determine if Python runtime or packages are loading for this question
-  const isRuntimeLoading = currentQ?.format === 'write-code' && (
-    runtimeState !== 'READY' || Object.values(packageStates).some(p => p.state === 'LOADING')
-  );
-
   const handleStartSession = () => {
-    const shuffled = [...filteredPool].sort(() => 0.5 - Math.random());
-    const picked = shuffled.slice(0, Math.min(sessionLength, shuffled.length));
+    setCorrect(0)
+    setSummary(null)
+    const picked = shuffle(filteredPool).slice(0,sessionLength).map(q=>({
+      ...q, options:q.options && shuffle(q.options).map((opt,i)=>({...opt,label:'ABCD'[i]}))
+    }))
 
     if (picked.length === 0) {
-      alert('No questions match this filter combination. Resetting to All.');
-      setSelectedDifficulty('All');
-      setSelectedDomain('All');
       return;
     }
 
@@ -118,10 +116,9 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
     setTimeLeft(q ? getQuestionTimeLimit(q.format) : 60);
   };
 
-  // BUG 4: Countdown timer decoupling - pauses when Pyodide/packages are loading
   useEffect(() => {
     if (!sessionActive || !timerEnabled || feedback !== null) return;
-    if (isRuntimeLoading) return; // Do not decrement while environment is loading
+    if (isEvaluating) return;
 
     if (timeLeft <= 0) {
       handleSubmitAnswer(true); // Auto-timeout submission
@@ -133,7 +130,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [sessionActive, timerEnabled, timeLeft, feedback, isRuntimeLoading]);
+  }, [sessionActive, timerEnabled, timeLeft, feedback, isEvaluating]);
 
   const handleRevealNextHint = () => {
     if (revealedHints < 3) {
@@ -143,7 +140,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
 
   // BUG 6: Validate explicit attempt before grading
   const handleSubmitAnswer = async (isAutoTimeout = false) => {
-    if (!currentQ || feedback !== null) return;
+    if (isEvaluating || !currentQ || feedback !== null) return;
 
     let submittedText = '';
 
@@ -163,7 +160,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
         submittedText = textInput.trim();
       } else if (currentQ.format === 'write-code') {
         const nonCommentCode = codeInput.split('\n').filter(l => !l.trim().startsWith('#') && l.trim()).join('\n');
-        if (!codeInput.trim() || !nonCommentCode.trim()) {
+        if (codeInput.trim()===currentQ.codeSnippet?.trim() || !codeInput.trim() || !nonCommentCode.trim()) {
           setValidationWarning('Please implement executable code before submitting.');
           return;
         }
@@ -177,7 +174,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
       }
     } else {
       // Timed out submission
-      submittedText = selectedOption || textInput || codeInput || explanationInput || '';
+      submittedText = currentQ.format==='write-code'?codeInput:selectedOption || textInput || explanationInput || '';
     }
 
     setValidationWarning(null);
@@ -190,7 +187,15 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
     } else if (currentQ.format === 'predict-output' || currentQ.format === 'complete-code') {
       evaluated = evaluateObjectiveAnswer(currentQ, textInput);
     } else if (currentQ.format === 'write-code') {
-      evaluated = await evaluateCodingAnswer(currentQ, codeInput, explanationInput);
+      try {
+        evaluated = await evaluateCodingAnswer(currentQ, codeInput)
+      } catch(error){
+        setValidationWarning(String(error))
+        setIsEvaluating(false)
+        setTimerEnabled(false)
+        return
+      }
+      if(!active.current) return
     } else {
       evaluated = evaluateOpenEndedAnswer(
         currentQ.prompt,
@@ -207,6 +212,13 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
       evaluated.score = Math.max(0, evaluated.score - penalty);
     }
 
+    const describe=(answer:string)=>currentQ.options?.find(o=>o.id===answer)?.text ?? answer
+    if(currentQ.options){
+      submittedText=describe(submittedText)
+      evaluated.actualOutput=evaluated.userAnswer=submittedText || '(Blank)'
+      evaluated.expectedOutput=describe(String(currentQ.correctAnswer))
+    }
+    if(evaluated.isCorrect) setCorrect(n=>n+1)
     setFeedback(evaluated);
     setIsEvaluating(false);
 
@@ -235,7 +247,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
         subtopic: currentQ.subtopic,
         questionText: currentQ.prompt,
         userAnswer: submittedText || '(Timed Out with Blank Answer)',
-        correctSolution: Array.isArray(currentQ.correctAnswer) ? currentQ.correctAnswer[0] : String(currentQ.correctAnswer),
+        correctSolution: currentQ.feedback.correctedCode || (currentQ.format==="explain-concept"?currentQ.feedback.explanation:evaluated.expectedOutput || String(currentQ.correctAnswer)),
         explanation: evaluated.explanation,
         mistakeCategory: mistakeCat
       });
@@ -249,7 +261,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
       setCurrentIndex(nextIndex);
       resetQuestionState(sessionQuestions[nextIndex]);
     } else {
-      setSessionActive(false);
+      setSummary({correct,total:sessionQuestions.length}); window.scrollTo(0,0); setSessionActive(false);
     }
   };
 
@@ -313,7 +325,8 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
   };
 
   return (
-    <div className="space-y-6 animate-fadeIn pb-12">
+    <div className="revision space-y-6 animate-fadeIn pb-12">
+      {summary && <h3 role="status">Session complete · {summary.correct} of {summary.total} correct</h3>}
       {!sessionActive ? (
         /* Minimal Config Landing */
         <div className="rounded-xl border border-[#e4e4e1] bg-white p-6 shadow-sm">
@@ -339,7 +352,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
                 Drill Count
               </label>
               <div className="grid grid-cols-3 gap-1.5 font-mono">
-                {[10, 15, 20].map(n => (
+                {[5, 10, 20].map(n => (
                   <button
                     key={n}
                     onClick={() => setSessionLength(n)}
@@ -414,10 +427,10 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
             </div>
 
             <button
-              onClick={handleStartSession}
+              disabled={!filteredPool.length} onClick={handleStartSession}
               className="px-5 py-2 rounded-lg bg-[#5546d9] hover:bg-[#483bc2] text-white font-medium text-xs transition-colors cursor-pointer flex items-center space-x-2 shadow-sm"
             >
-              <span>Begin Session ({Math.min(sessionLength, filteredPool.length)} Drills)</span>
+              <span>{filteredPool.length ? "Begin session · "+Math.min(sessionLength,filteredPool.length)+" questions" : "No matches · change filters"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -444,13 +457,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
             </div>
 
             <div className="flex items-center space-x-3">
-              {/* BUG 4: Timer displays paused status if Pyodide is loading */}
-              {isRuntimeLoading ? (
-                <div className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded font-mono text-[11px] border border-amber-200 text-amber-700 bg-amber-50 animate-pulse">
-                  <Clock className="w-3 h-3" />
-                  <span>Loading Runtime (Timer Paused)</span>
-                </div>
-              ) : timerEnabled && feedback === null ? (
+              {timerEnabled && feedback === null ? (
                 <div className={`flex items-center space-x-1.5 px-2.5 py-0.5 rounded font-mono text-xs border ${
                   timeLeft <= 15
                     ? 'border-rose-200 text-rose-600 bg-rose-50'
@@ -462,7 +469,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
               ) : null}
 
               <button
-                onClick={() => setSessionActive(false)}
+                disabled={isEvaluating} onClick={() => setSessionActive(false)}
                 className="text-[#6c6c7a] hover:text-[#242434] transition-colors cursor-pointer text-xs"
               >
                 Exit
@@ -480,7 +487,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
             </div>
 
             <h3 className="text-sm sm:text-base font-semibold text-[#242434] leading-snug">
-              {currentQ.prompt}
+              {currentQ.prompt.split(String.fromCharCode(96)).map((part,i)=>i%2?<code key={i}>{part}</code>:part)}
             </h3>
 
             {/* BUG 2: Dataset information card for data-driven questions */}
@@ -542,7 +549,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
                   {currentQ.options.map(opt => {
                     const isSelected = selectedOption === opt.id;
                     return (
-                      <div
+                      <button aria-pressed={isSelected} disabled={!!feedback} style={{width:"100%",textAlign:"left"}}
                         key={opt.id}
                         onClick={() => {
                           if (feedback === null) {
@@ -562,9 +569,9 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
                           {opt.label}
                         </span>
                         <span className="text-xs leading-relaxed mt-0.5">
-                          {opt.text}
+                          {opt.text.replaceAll(String.fromCharCode(96),"")}
                         </span>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -593,9 +600,9 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
               {/* BUG 2: Write Short Code Snippet with question-specific key, title & starterCode */}
               {currentQ.format === 'write-code' && (
                 <div className="space-y-3">
-                  <PythonWorkspace
+                  <CodeEditor
                     key={currentQ.id}
-                    challengeTitle={currentQ.prompt}
+                    readOnly={!!feedback || isEvaluating}
                     initialCode={currentQ.codeSnippet || '# Write code here\n'}
                     starterCode={currentQ.codeSnippet}
                     testCases={currentQ.testCases}
@@ -603,31 +610,9 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
                       setCodeInput(c);
                       if (validationWarning) setValidationWarning(null);
                     }}
-                    height="380px"
-                    compact={true}
                   />
-
-                  {/* Dynamic Code Reasoning prompt */}
-                  <div>
-                    <label className="block text-[11px] font-mono uppercase text-[#6c6c7a] tracking-wider mb-1">
-                      {currentQ.domain === 'Pandas' 
-                        ? 'Grouping & Aggregation Rationale:' 
-                        : 'Code Logic & Complexity Rationale:'}
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={explanationInput}
-                      onChange={(e) => setExplanationInput(e.target.value)}
-                      disabled={feedback !== null}
-                      placeholder={currentQ.domain === 'Pandas'
-                        ? 'Explain your choice of grouping keys, aggregation function, descending sort, and vectorization...'
-                        : 'Briefly state your logic, data structures, and computational complexity...'}
-                      className="w-full bg-white border border-[#e4e4e1] rounded-lg p-2.5 text-xs text-[#242434] placeholder-[#92929e] focus:outline-none focus:border-[#5546d9] disabled:opacity-60 font-mono"
-                    />
-                  </div>
                 </div>
               )}
-
               {/* BUG 3 & BUG 7: Dynamic Explanation Prompt & Rubric Badges */}
               {currentQ.format === 'explain-concept' && (() => {
                 const meta = getExplanationMeta(currentQ);
@@ -666,7 +651,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
               <div className="mt-5 pt-3.5 border-t border-[#e4e4e1]">
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="text-[#6c6c7a]">
-                    Hints ({revealedHints}/3)
+                    Hints ({revealedHints}/3) · −8 points each
                   </span>
                   {revealedHints < 3 && (
                     <button
@@ -717,7 +702,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
 
             {/* Immediate Feedback with Submission Comparison */}
             {feedback && (
-              <FeedbackDisplay
+              <div id="result" role="status"><FeedbackDisplay
                 feedback={feedback}
                 onNext={handleNextQuestion}
                 nextButtonLabel={
@@ -725,7 +710,7 @@ export const ArenaQuickRevision: React.FC<QuickRevisionProps> = ({
                     ? 'Next Drill'
                     : 'Complete Session'
                 }
-              />
+              /></div>
             )}
           </div>
         </div>

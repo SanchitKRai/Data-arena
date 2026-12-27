@@ -27,6 +27,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
 
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const val = e.target.value;
+    setExecResult(null);
     setCode(val);
     if (onCodeChange) onCodeChange(val);
   };
@@ -80,7 +81,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
         <div className="flex items-center space-x-1.5">
           {starterCode && (
             <button
-              onClick={handleReset}
+              disabled={readOnly || isRunning} onClick={handleReset}
               title="Reset code"
               className="p-1 text-[#6c6c7a] hover:text-[#242434] hover:bg-[#e4e4e1]/60 rounded transition-colors cursor-pointer"
             >
@@ -117,7 +118,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
           ))}
         </div>
 
-        <textarea
+        <textarea aria-label="Python code" disabled={isRunning}
           value={code}
           onChange={handleTextChange}
           readOnly={readOnly}
