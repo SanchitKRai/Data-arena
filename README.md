@@ -1,3 +1,15 @@
+# Data Arena v02.1
+
+Open **Library** to search 108 Python, 12 SQL and 12 Pandas exercises. Choose a topic or filter by completion. Each exercise has a worked example, a saved local draft, per-case feedback and 20 XP for first completion. SQL uses AlaSQL with a table called dataset. Pandas uses a DataFrame and downloads packages from jsDelivr on first use.
+
+Use Node 24. Run npm ci, npm test, npm run build and npm run smoke. Chrome must be installed for smoke tests. Use npm run dev for development. For Vercel use npm run build and publish dist at the domain root.
+
+### Curriculum checks
+
+- Edit curriculum.py, then run python curriculum.py to regenerate Python cases from trusted author expressions. Never run submitted answers through this script.
+- Edit src/data/tables.ts and run node table-bank.mjs --write for the paired table tasks. Run python check-bank.py with pandas installed to check both datasets against the SQL outputs.
+- Commit the generated JSON. Python is unnecessary on the production server. These checks are for practice and the answers are visible in the browser.
+
 # Data Arena v02
 
 See [the v02 release notes](VERSION-02.md) for setup, testing, changes and the beta checklist. The previous README below describes v01.

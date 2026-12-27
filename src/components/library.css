@@ -1,0 +1,121 @@
+.tracks,
+.filters,
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.tracks button,
+.filters > *,
+.catalog button,
+.library table,
+.libraryBanner {
+  background: white;
+  border: 1px solid #dedee9;
+  border-radius: 14px;
+  padding: 16px;
+  min-width: 0;
+}
+.tracks button[aria-pressed='true'],
+.catalog button:hover,
+.libraryBanner:hover {
+  border-color: #7260de;
+  background: #efedff;
+  color: #4337ab;
+}
+.tracks span,
+.catalog small {
+  margin: 0 0 0 auto;
+  font-size: 12px;
+  color: #65657c;
+}
+.filters {
+  grid-template-columns: 2fr 1fr 1fr;
+  font-size: 14px;
+}
+.catalog button {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  text-align: left;
+  font-size: 12px;
+  color: #6554c7;
+}
+.catalog small {
+  grid-column: 1/-1;
+  margin: 0;
+  font-size: 10px;
+}
+.catalog button > span:first-of-type {
+  font-size: 16px;
+  color: #262644;
+}
+.solved {
+  color: #147561;
+  display: flex;
+  gap: 4px;
+}
+.library table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.library td,
+.library th {
+  padding: 6px;
+  border-bottom: 1px solid #e2e1eb;
+}
+.library textarea {
+  min-height: 190px;
+}
+.v2 .libraryBanner {
+  width: 100%;
+  margin: 0 0 22px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: #483bbb;
+  text-align: left;
+}
+.libraryBanner span {
+  color: #636279;
+  font-weight: 400;
+  margin-right: auto;
+}
+@media (max-width: 950px) {
+  .catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 660px) {
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filters input {
+    grid-column: 1/-1;
+  }
+  .tracks button {
+    flex-direction: column;
+    padding: 10px;
+  }
+  .tracks span {
+    margin: 0;
+  }
+  .library td,
+  .library th {
+    font-size: 12px;
+    padding: 4px;
+  }
+  .library article {
+    padding: 14px;
+  }
+  .tracks,
+  .filters {
+    gap: 6px;
+  }
+  .filters > * {
+    padding: 10px;
+  }
+}

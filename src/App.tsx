@@ -39,9 +39,11 @@ import { SettingsModal } from './components/SettingsModal'
 import { Home } from './components/Home'
 import { Path } from './components/Path'
 import './v2.css'
+const Library = lazy(() => import('./components/Library'))
 function route(): ArenaType {
   const id = location.hash.slice(1)
   return [
+    'library',
     'progress',
     'path',
     'revision',
@@ -107,6 +109,9 @@ export function App() {
       {/* Main Content Area */}
       <main className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-8 pt-4">
         <Suspense fallback={<p role="status">Loading practice…</p>}>
+          {currentArena === 'library' && (
+            <Library update={handleUpdateProfile} />
+          )}
           {currentArena === 'dashboard' && <Home go={navigate} />}
           {currentArena === 'path' && (
             <Path
@@ -188,7 +193,7 @@ export function App() {
         />
       )}
       <footer className="bottom">
-        Data Arena v02 · Progress is saved in this browser only.
+        Data Arena v02.1 · Progress is saved in this browser only.
       </footer>
     </div>
   )

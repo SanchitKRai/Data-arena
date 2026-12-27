@@ -1,0 +1,506 @@
+[
+  {
+    "id": "sql-high-volume",
+    "domain": "SQL",
+    "topic": "Select rows",
+    "title": "High volume",
+    "task": "Return item and units for rows with at least 4 units.",
+    "ordered": false,
+    "example": "Return item and price for rows in North.\nSELECT item, price FROM dataset WHERE region='North'",
+    "hint": "SELECT item, units FROM dataset WHERE units >= 4",
+    "starter": "SELECT ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Tea\",4],[\"Tea\",6]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Oil\",5],[\"Rice\",7]]"
+      ]
+    ]
+  },
+  {
+    "id": "sql-northern-orders",
+    "domain": "SQL",
+    "topic": "Select rows",
+    "title": "Northern orders",
+    "task": "Return item and price for rows in North.",
+    "ordered": false,
+    "example": "Return item and units for rows with at least 4 units.\nSELECT item, units FROM dataset WHERE units >= 4",
+    "hint": "SELECT item, price FROM dataset WHERE region='North'",
+    "starter": "SELECT ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Oil\",9],[\"Rice\",8],[\"Tea\",3]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Cocoa\",2]]"
+      ]
+    ]
+  },
+  {
+    "id": "sql-line-revenue",
+    "domain": "SQL",
+    "topic": "Select rows",
+    "title": "Line revenue",
+    "task": "Return item and revenue (units times price) for each row.",
+    "ordered": false,
+    "example": "Return item and units for rows with at least 4 units.\nSELECT item, units FROM dataset WHERE units >= 4",
+    "hint": "SELECT item, units*price AS revenue FROM dataset",
+    "starter": "SELECT ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Oil\",9],[\"Rice\",16],[\"Rice\",24],[\"Tea\",12],[\"Tea\",18]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Cocoa\",2],[\"Cocoa\",6],[\"Oil\",14],[\"Oil\",35],[\"Rice\",28]]"
+      ]
+    ]
+  },
+  {
+    "id": "sql-small-orders",
+    "domain": "SQL",
+    "topic": "Select rows",
+    "title": "Small orders",
+    "task": "Return region and units where units are between 2 and 4 inclusive.",
+    "ordered": false,
+    "example": "Return item and units for rows with at least 4 units.\nSELECT item, units FROM dataset WHERE units >= 4",
+    "hint": "SELECT region, units FROM dataset WHERE units BETWEEN 2 AND 4",
+    "starter": "SELECT ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"North\",3],[\"North\",4],[\"South\",2]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"West\",2],[\"West\",3]]"
+      ]
+    ]
+  },
+  {
+    "id": "sql-product-list",
+    "domain": "SQL",
+    "topic": "Ordering",
+    "title": "Product list",
+    "task": "Return one column of unique items in alphabetical order.",
+    "ordered": true,
+    "example": "Return region and total units per region.\nSELECT region, SUM(units) AS qty FROM dataset GROUP BY region",
+    "hint": "SELECT DISTINCT item FROM dataset ORDER BY item",
+    "starter": "SELECT ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Oil\"],[\"Rice\"],[\"Tea\"]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Cocoa\"],[\"Oil\"],[\"Rice\"]]"
+      ]
+    ]
+  },
+  {
+    "id": "sql-largest-orders",
+    "domain": "SQL",
+    "topic": "Ordering",
+    "title": "Largest orders",
+    "task": "Return item and units for the two largest orders by units, highest first.",
+    "ordered": true,
+    "example": "Return region and total units per region.\nSELECT region, SUM(units) AS qty FROM dataset GROUP BY region",
+    "hint": "SELECT item, units FROM dataset ORDER BY units DESC LIMIT 2",
+    "starter": "SELECT ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Tea\",6],[\"Tea\",4]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Rice\",7],[\"Oil\",5]]"
+      ]
+    ]
+  },
+  {
+    "id": "sql-regional-volume",
+    "domain": "SQL",
+    "topic": "Grouping",
+    "title": "Regional volume",
+    "task": "Return region and total units per region.",
+    "ordered": false,
+    "example": "Return region and maximum price per region.\nSELECT region, MAX(price) AS peak FROM dataset GROUP BY region",
+    "hint": "SELECT region, SUM(units) AS qty FROM dataset GROUP BY region",
+    "starter": "SELECT ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"North\",8],[\"South\",8]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"North\",1],[\"South\",12],[\"West\",5]]"
+      ]
+    ]
+  },
+  {
+    "id": "sql-product-frequency",
+    "domain": "SQL",
+    "topic": "Grouping",
+    "title": "Product frequency",
+    "task": "Return item and number of rows per item.",
+    "ordered": false,
+    "example": "Return region and total units per region.\nSELECT region, SUM(units) AS qty FROM dataset GROUP BY region",
+    "hint": "SELECT item, COUNT(*) AS qty FROM dataset GROUP BY item",
+    "starter": "SELECT ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Oil\",1],[\"Rice\",2],[\"Tea\",2]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Cocoa\",2],[\"Oil\",2],[\"Rice\",1]]"
+      ]
+    ]
+  },
+  {
+    "id": "sql-regional-peak",
+    "domain": "SQL",
+    "topic": "Grouping",
+    "title": "Regional peak",
+    "task": "Return region and maximum price per region.",
+    "ordered": false,
+    "example": "Return region and total units per region.\nSELECT region, SUM(units) AS qty FROM dataset GROUP BY region",
+    "hint": "SELECT region, MAX(price) AS peak FROM dataset GROUP BY region",
+    "starter": "SELECT ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"North\",9],[\"South\",8]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"North\",2],[\"South\",7],[\"West\",7]]"
+      ]
+    ]
+  },
+  {
+    "id": "sql-revenue-ranking",
+    "domain": "SQL",
+    "topic": "Grouping",
+    "title": "Revenue ranking",
+    "task": "Return item and total revenue per item, highest revenue first.",
+    "ordered": true,
+    "example": "Return region and total units per region.\nSELECT region, SUM(units) AS qty FROM dataset GROUP BY region",
+    "hint": "SELECT item, SUM(units*price) AS revenue FROM dataset GROUP BY item ORDER BY revenue DESC",
+    "starter": "SELECT ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Rice\",40],[\"Tea\",30],[\"Oil\",9]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Oil\",49],[\"Rice\",28],[\"Cocoa\",8]]"
+      ]
+    ]
+  },
+  {
+    "id": "sql-repeat-products",
+    "domain": "SQL",
+    "topic": "Grouping",
+    "title": "Repeat products",
+    "task": "Return only the item names appearing in more than one order, one row per item.",
+    "ordered": false,
+    "example": "Return region and total units per region.\nSELECT region, SUM(units) AS qty FROM dataset GROUP BY region",
+    "hint": "SELECT item FROM dataset GROUP BY item HAVING COUNT(*) > 1",
+    "starter": "SELECT ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Rice\"],[\"Tea\"]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Cocoa\"],[\"Oil\"]]"
+      ]
+    ]
+  },
+  {
+    "id": "sql-low-price-orders",
+    "domain": "SQL",
+    "topic": "Grouping",
+    "title": "Low price orders",
+    "task": "For prices below 8, return item and minimum units per item.",
+    "ordered": false,
+    "example": "Return region and total units per region.\nSELECT region, SUM(units) AS qty FROM dataset GROUP BY region",
+    "hint": "SELECT item, MIN(units) AS lowest FROM dataset WHERE price < 8 GROUP BY item",
+    "starter": "SELECT ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Tea\",4]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Cocoa\",1],[\"Oil\",2],[\"Rice\",7]]"
+      ]
+    ]
+  },
+  {
+    "id": "pandas-high-volume",
+    "domain": "Pandas",
+    "topic": "Select rows",
+    "title": "High volume",
+    "task": "Return item and units for rows with at least 4 units.",
+    "ordered": false,
+    "example": "Return item and price for rows in North.\nresult = df.loc[df.region=='North',['item','price']]",
+    "hint": "return df.loc[df.units>=4,['item','units']]",
+    "starter": "def solve(df):\n    ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Tea\",4],[\"Tea\",6]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Oil\",5],[\"Rice\",7]]"
+      ]
+    ]
+  },
+  {
+    "id": "pandas-northern-orders",
+    "domain": "Pandas",
+    "topic": "Select rows",
+    "title": "Northern orders",
+    "task": "Return item and price for rows in North.",
+    "ordered": false,
+    "example": "Return item and units for rows with at least 4 units.\nresult = df.loc[df.units>=4,['item','units']]",
+    "hint": "return df.loc[df.region=='North',['item','price']]",
+    "starter": "def solve(df):\n    ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Oil\",9],[\"Rice\",8],[\"Tea\",3]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Cocoa\",2]]"
+      ]
+    ]
+  },
+  {
+    "id": "pandas-line-revenue",
+    "domain": "Pandas",
+    "topic": "Select rows",
+    "title": "Line revenue",
+    "task": "Return item and revenue (units times price) for each row.",
+    "ordered": false,
+    "example": "Return item and units for rows with at least 4 units.\nresult = df.loc[df.units>=4,['item','units']]",
+    "hint": "return df.assign(revenue=df.units*df.price)[['item','revenue']]",
+    "starter": "def solve(df):\n    ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Oil\",9],[\"Rice\",16],[\"Rice\",24],[\"Tea\",12],[\"Tea\",18]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Cocoa\",2],[\"Cocoa\",6],[\"Oil\",14],[\"Oil\",35],[\"Rice\",28]]"
+      ]
+    ]
+  },
+  {
+    "id": "pandas-small-orders",
+    "domain": "Pandas",
+    "topic": "Select rows",
+    "title": "Small orders",
+    "task": "Return region and units where units are between 2 and 4 inclusive.",
+    "ordered": false,
+    "example": "Return item and units for rows with at least 4 units.\nresult = df.loc[df.units>=4,['item','units']]",
+    "hint": "return df.loc[df.units.between(2,4),['region','units']]",
+    "starter": "def solve(df):\n    ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"North\",3],[\"North\",4],[\"South\",2]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"West\",2],[\"West\",3]]"
+      ]
+    ]
+  },
+  {
+    "id": "pandas-product-list",
+    "domain": "Pandas",
+    "topic": "Ordering",
+    "title": "Product list",
+    "task": "Return one column of unique items in alphabetical order.",
+    "ordered": true,
+    "example": "Return region and total units per region.\nresult = df.groupby('region',as_index=False).units.sum()",
+    "hint": "return df[['item']].drop_duplicates().sort_values('item')",
+    "starter": "def solve(df):\n    ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Oil\"],[\"Rice\"],[\"Tea\"]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Cocoa\"],[\"Oil\"],[\"Rice\"]]"
+      ]
+    ]
+  },
+  {
+    "id": "pandas-largest-orders",
+    "domain": "Pandas",
+    "topic": "Ordering",
+    "title": "Largest orders",
+    "task": "Return item and units for the two largest orders by units, highest first.",
+    "ordered": true,
+    "example": "Return region and total units per region.\nresult = df.groupby('region',as_index=False).units.sum()",
+    "hint": "return df.nlargest(2,'units')[['item','units']]",
+    "starter": "def solve(df):\n    ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Tea\",6],[\"Tea\",4]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Rice\",7],[\"Oil\",5]]"
+      ]
+    ]
+  },
+  {
+    "id": "pandas-regional-volume",
+    "domain": "Pandas",
+    "topic": "Grouping",
+    "title": "Regional volume",
+    "task": "Return region and total units per region.",
+    "ordered": false,
+    "example": "Return region and maximum price per region.\nresult = df.groupby('region',as_index=False).price.max()",
+    "hint": "return df.groupby('region',as_index=False).units.sum()",
+    "starter": "def solve(df):\n    ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"North\",8],[\"South\",8]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"North\",1],[\"South\",12],[\"West\",5]]"
+      ]
+    ]
+  },
+  {
+    "id": "pandas-product-frequency",
+    "domain": "Pandas",
+    "topic": "Grouping",
+    "title": "Product frequency",
+    "task": "Return item and number of rows per item.",
+    "ordered": false,
+    "example": "Return region and total units per region.\nresult = df.groupby('region',as_index=False).units.sum()",
+    "hint": "return df.groupby('item',as_index=False).size()",
+    "starter": "def solve(df):\n    ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Oil\",1],[\"Rice\",2],[\"Tea\",2]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Cocoa\",2],[\"Oil\",2],[\"Rice\",1]]"
+      ]
+    ]
+  },
+  {
+    "id": "pandas-regional-peak",
+    "domain": "Pandas",
+    "topic": "Grouping",
+    "title": "Regional peak",
+    "task": "Return region and maximum price per region.",
+    "ordered": false,
+    "example": "Return region and total units per region.\nresult = df.groupby('region',as_index=False).units.sum()",
+    "hint": "return df.groupby('region',as_index=False).price.max()",
+    "starter": "def solve(df):\n    ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"North\",9],[\"South\",8]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"North\",2],[\"South\",7],[\"West\",7]]"
+      ]
+    ]
+  },
+  {
+    "id": "pandas-revenue-ranking",
+    "domain": "Pandas",
+    "topic": "Grouping",
+    "title": "Revenue ranking",
+    "task": "Return item and total revenue per item, highest revenue first.",
+    "ordered": true,
+    "example": "Return region and total units per region.\nresult = df.groupby('region',as_index=False).units.sum()",
+    "hint": "return df.assign(revenue=df.units*df.price).groupby('item',as_index=False).revenue.sum().sort_values('revenue',ascending=False)",
+    "starter": "def solve(df):\n    ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Rice\",40],[\"Tea\",30],[\"Oil\",9]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Oil\",49],[\"Rice\",28],[\"Cocoa\",8]]"
+      ]
+    ]
+  },
+  {
+    "id": "pandas-repeat-products",
+    "domain": "Pandas",
+    "topic": "Grouping",
+    "title": "Repeat products",
+    "task": "Return only the item names appearing in more than one order, one row per item.",
+    "ordered": false,
+    "example": "Return region and total units per region.\nresult = df.groupby('region',as_index=False).units.sum()",
+    "hint": "return df.loc[df.item.duplicated(keep=False),['item']].drop_duplicates()",
+    "starter": "def solve(df):\n    ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Rice\"],[\"Tea\"]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Cocoa\"],[\"Oil\"]]"
+      ]
+    ]
+  },
+  {
+    "id": "pandas-low-price-orders",
+    "domain": "Pandas",
+    "topic": "Grouping",
+    "title": "Low price orders",
+    "task": "For prices below 8, return item and minimum units per item.",
+    "ordered": false,
+    "example": "Return region and total units per region.\nresult = df.groupby('region',as_index=False).units.sum()",
+    "hint": "return df[df.price<8].groupby('item',as_index=False).units.min()",
+    "starter": "def solve(df):\n    ",
+    "cases": [
+      [
+        "[{\"item\":\"Tea\",\"region\":\"North\",\"units\":4,\"price\":3},{\"item\":\"Rice\",\"region\":\"South\",\"units\":2,\"price\":8},{\"item\":\"Tea\",\"region\":\"South\",\"units\":6,\"price\":3},{\"item\":\"Oil\",\"region\":\"North\",\"units\":1,\"price\":9},{\"item\":\"Rice\",\"region\":\"North\",\"units\":3,\"price\":8}]",
+        "[[\"Tea\",4]]"
+      ],
+      [
+        "[{\"item\":\"Oil\",\"region\":\"South\",\"units\":5,\"price\":7},{\"item\":\"Cocoa\",\"region\":\"West\",\"units\":3,\"price\":2},{\"item\":\"Cocoa\",\"region\":\"North\",\"units\":1,\"price\":2},{\"item\":\"Oil\",\"region\":\"West\",\"units\":2,\"price\":7},{\"item\":\"Rice\",\"region\":\"South\",\"units\":7,\"price\":4}]",
+        "[[\"Cocoa\",1],[\"Oil\",2],[\"Rice\",7]]"
+      ]
+    ]
+  }
+]

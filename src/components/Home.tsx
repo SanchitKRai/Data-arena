@@ -1,3 +1,4 @@
+import './library.css'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -99,6 +100,11 @@ export function Home({ go }: { go: (arena: ArenaType) => void }) {
           </footer>
         </div>
       </div>
+      <button className="libraryBanner" onClick={() => go('library')}>
+        <CodeXml size={20} />
+        Exercise library <span>108 Python · 12 SQL · 12 Pandas</span>
+        <ArrowRight size={18} />
+      </button>
       <div className="spread">
         <h2>Practice arenas</h2>
         <button className="subtle" onClick={() => go('progress')}>

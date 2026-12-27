@@ -1,0 +1,3026 @@
+[
+  {
+    "id": "py-double-the-balance",
+    "domain": "Python",
+    "topic": "Numbers",
+    "title": "Double the balance",
+    "task": "Return twice the input.",
+    "hint": "Multiplication scales a value. For division, // rounds down and % returns the remainder.",
+    "example": "x = 7\nprint(x * 3)\n# 21",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "7",
+        "14"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "-13",
+        "-26"
+      ],
+      [
+        "24",
+        "48"
+      ]
+    ]
+  },
+  {
+    "id": "py-square-a-distance",
+    "domain": "Python",
+    "topic": "Numbers",
+    "title": "Square a distance",
+    "task": "Return the square of x.",
+    "hint": "Multiplication scales a value. For division, // rounds down and % returns the remainder.",
+    "example": "x = 7\nprint(x * 3)\n# 21",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "7",
+        "49"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "-13",
+        "169"
+      ],
+      [
+        "24",
+        "576"
+      ]
+    ]
+  },
+  {
+    "id": "py-distance-from-zero",
+    "domain": "Python",
+    "topic": "Numbers",
+    "title": "Distance from zero",
+    "task": "Return the magnitude of x without its sign.",
+    "hint": "Multiplication scales a value. For division, // rounds down and % returns the remainder.",
+    "example": "x = 7\nprint(x * 3)\n# 21",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "7",
+        "7"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "-13",
+        "13"
+      ],
+      [
+        "24",
+        "24"
+      ]
+    ]
+  },
+  {
+    "id": "py-floor-at-zero",
+    "domain": "Python",
+    "topic": "Numbers",
+    "title": "Floor at zero",
+    "task": "Replace negative balances with zero. Keep other balances unchanged.",
+    "hint": "Multiplication scales a value. For division, // rounds down and % returns the remainder.",
+    "example": "x = 7\nprint(x * 3)\n# 21",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "7",
+        "7"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "-13",
+        "0"
+      ],
+      [
+        "24",
+        "24"
+      ]
+    ]
+  },
+  {
+    "id": "py-whole-dozens",
+    "domain": "Python",
+    "topic": "Numbers",
+    "title": "Whole dozens",
+    "task": "Return the number of dozens using floor division, including for negative adjustments.",
+    "hint": "Multiplication scales a value. For division, // rounds down and % returns the remainder.",
+    "example": "x = 7\nprint(x * 3)\n# 21",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "7",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "-13",
+        "-2"
+      ],
+      [
+        "24",
+        "2"
+      ]
+    ]
+  },
+  {
+    "id": "py-clock-hour",
+    "domain": "Python",
+    "topic": "Numbers",
+    "title": "Clock hour",
+    "task": "Return x hours after midnight on a 24-hour clock, wrapping negative offsets too.",
+    "hint": "Multiplication scales a value. For division, // rounds down and % returns the remainder.",
+    "example": "x = 7\nprint(x * 3)\n# 21",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "7",
+        "7"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "-13",
+        "11"
+      ],
+      [
+        "24",
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "py-signed-change",
+    "domain": "Python",
+    "topic": "Numbers",
+    "title": "Signed change",
+    "task": "Return 1 for a gain, -1 for a loss and 0 for no change.",
+    "hint": "Multiplication scales a value. For division, // rounds down and % returns the remainder.",
+    "example": "x = 7\nprint(x * 3)\n# 21",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "7",
+        "1"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "-13",
+        "-1"
+      ],
+      [
+        "24",
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "py-odd-or-even",
+    "domain": "Python",
+    "topic": "Numbers",
+    "title": "Odd or even",
+    "task": "Return the string 'even' or 'odd' for x.",
+    "hint": "Multiplication scales a value. For division, // rounds down and % returns the remainder.",
+    "example": "x = 7\nprint(x * 3)\n# 21",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "7",
+        "'odd'"
+      ],
+      [
+        "0",
+        "'even'"
+      ],
+      [
+        "-13",
+        "'odd'"
+      ],
+      [
+        "24",
+        "'even'"
+      ]
+    ]
+  },
+  {
+    "id": "py-bound-the-adjustment",
+    "domain": "Python",
+    "topic": "Numbers",
+    "title": "Bound the adjustment",
+    "task": "Clamp x to the inclusive interval from -5 to 10.",
+    "hint": "Multiplication scales a value. For division, // rounds down and % returns the remainder.",
+    "example": "x = 7\nprint(x * 3)\n# 21",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "7",
+        "7"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "-13",
+        "-5"
+      ],
+      [
+        "24",
+        "10"
+      ]
+    ]
+  },
+  {
+    "id": "py-normalize-labels",
+    "domain": "Python",
+    "topic": "Text cleanup",
+    "title": "Normalize labels",
+    "task": "Strip surrounding whitespace and convert to lowercase.",
+    "hint": "String methods return new text. Chain them in the order you want them applied.",
+    "example": "x = '  Data Lab  '\nprint(x.strip().upper())\n# 'DATA LAB'",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "'  Data Lab  '",
+        "'data lab'"
+      ],
+      [
+        "''",
+        "''"
+      ],
+      [
+        "'Red-blue 42'",
+        "'red-blue 42'"
+      ],
+      [
+        "'A  a\\tB'",
+        "'a  a\\tb'"
+      ]
+    ]
+  },
+  {
+    "id": "py-slug-a-title",
+    "domain": "Python",
+    "topic": "Text cleanup",
+    "title": "Slug a title",
+    "task": "Convert to lowercase and replace each run of whitespace with one hyphen. Remove outer whitespace first.",
+    "hint": "String methods return new text. Chain them in the order you want them applied.",
+    "example": "x = '  Data Lab  '\nprint(x.strip().upper())\n# 'DATA LAB'",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "'  Data Lab  '",
+        "'data-lab'"
+      ],
+      [
+        "''",
+        "''"
+      ],
+      [
+        "'Red-blue 42'",
+        "'red-blue-42'"
+      ],
+      [
+        "'A  a\\tB'",
+        "'a-a-b'"
+      ]
+    ]
+  },
+  {
+    "id": "py-count-words",
+    "domain": "Python",
+    "topic": "Text cleanup",
+    "title": "Count words",
+    "task": "Count words separated by whitespace.",
+    "hint": "String methods return new text. Chain them in the order you want them applied.",
+    "example": "x = '  Data Lab  '\nprint(x.strip().upper())\n# 'DATA LAB'",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "'  Data Lab  '",
+        "2"
+      ],
+      [
+        "''",
+        "0"
+      ],
+      [
+        "'Red-blue 42'",
+        "2"
+      ],
+      [
+        "'A  a\\tB'",
+        "3"
+      ]
+    ]
+  },
+  {
+    "id": "py-extract-digits",
+    "domain": "Python",
+    "topic": "Text cleanup",
+    "title": "Extract digits",
+    "task": "Join all digits in the original order as a string.",
+    "hint": "String methods return new text. Chain them in the order you want them applied.",
+    "example": "x = '  Data Lab  '\nprint(x.strip().upper())\n# 'DATA LAB'",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "'  Data Lab  '",
+        "''"
+      ],
+      [
+        "''",
+        "''"
+      ],
+      [
+        "'Red-blue 42'",
+        "'42'"
+      ],
+      [
+        "'A  a\\tB'",
+        "''"
+      ]
+    ]
+  },
+  {
+    "id": "py-remove-whitespace",
+    "domain": "Python",
+    "topic": "Text cleanup",
+    "title": "Remove whitespace",
+    "task": "Remove every whitespace character. Keep punctuation.",
+    "hint": "String methods return new text. Chain them in the order you want them applied.",
+    "example": "x = '  Data Lab  '\nprint(x.strip().upper())\n# 'DATA LAB'",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "'  Data Lab  '",
+        "'DataLab'"
+      ],
+      [
+        "''",
+        "''"
+      ],
+      [
+        "'Red-blue 42'",
+        "'Red-blue42'"
+      ],
+      [
+        "'A  a\\tB'",
+        "'AaB'"
+      ]
+    ]
+  },
+  {
+    "id": "py-count-vowels",
+    "domain": "Python",
+    "topic": "Text cleanup",
+    "title": "Count vowels",
+    "task": "Count occurrences of a, e, i, o, u ignoring case.",
+    "hint": "String methods return new text. Chain them in the order you want them applied.",
+    "example": "x = '  Data Lab  '\nprint(x.strip().upper())\n# 'DATA LAB'",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "'  Data Lab  '",
+        "3"
+      ],
+      [
+        "''",
+        "0"
+      ],
+      [
+        "'Red-blue 42'",
+        "3"
+      ],
+      [
+        "'A  a\\tB'",
+        "2"
+      ]
+    ]
+  },
+  {
+    "id": "py-first-token",
+    "domain": "Python",
+    "topic": "Text cleanup",
+    "title": "First token",
+    "task": "Return the first whitespace-delimited word or an empty string if none.",
+    "hint": "String methods return new text. Chain them in the order you want them applied.",
+    "example": "x = '  Data Lab  '\nprint(x.strip().upper())\n# 'DATA LAB'",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "'  Data Lab  '",
+        "'Data'"
+      ],
+      [
+        "''",
+        "''"
+      ],
+      [
+        "'Red-blue 42'",
+        "'Red-blue'"
+      ],
+      [
+        "'A  a\\tB'",
+        "'A'"
+      ]
+    ]
+  },
+  {
+    "id": "py-initials",
+    "domain": "Python",
+    "topic": "Text cleanup",
+    "title": "Initials",
+    "task": "Join the first character of each whitespace-delimited word in uppercase.",
+    "hint": "String methods return new text. Chain them in the order you want them applied.",
+    "example": "x = '  Data Lab  '\nprint(x.strip().upper())\n# 'DATA LAB'",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "'  Data Lab  '",
+        "'DL'"
+      ],
+      [
+        "''",
+        "''"
+      ],
+      [
+        "'Red-blue 42'",
+        "'R4'"
+      ],
+      [
+        "'A  a\\tB'",
+        "'AAB'"
+      ]
+    ]
+  },
+  {
+    "id": "py-mask-numbers",
+    "domain": "Python",
+    "topic": "Text cleanup",
+    "title": "Mask numbers",
+    "task": "Replace every digit with #, preserving all other characters.",
+    "hint": "String methods return new text. Chain them in the order you want them applied.",
+    "example": "x = '  Data Lab  '\nprint(x.strip().upper())\n# 'DATA LAB'",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "'  Data Lab  '",
+        "'  Data Lab  '"
+      ],
+      [
+        "''",
+        "''"
+      ],
+      [
+        "'Red-blue 42'",
+        "'Red-blue ##'"
+      ],
+      [
+        "'A  a\\tB'",
+        "'A  a\\tB'"
+      ]
+    ]
+  },
+  {
+    "id": "py-preview-rows",
+    "domain": "Python",
+    "topic": "Slicing",
+    "title": "Preview rows",
+    "task": "Return up to the first three items.",
+    "hint": "Slices start at the first index and stop before the second. Negative indices count from the end.",
+    "example": "x = [3, 6, 2, 9, 4]\nprint(x[1:3])\n# [6, 2]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 6, 2, 9, 4]",
+        "[3, 6, 2]"
+      ],
+      [
+        "[8]",
+        "[8]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[1, 2, 3, 4]",
+        "[1, 2, 3]"
+      ]
+    ]
+  },
+  {
+    "id": "py-latest-rows",
+    "domain": "Python",
+    "topic": "Slicing",
+    "title": "Latest rows",
+    "task": "Return up to the last two items in order.",
+    "hint": "Slices start at the first index and stop before the second. Negative indices count from the end.",
+    "example": "x = [3, 6, 2, 9, 4]\nprint(x[1:3])\n# [6, 2]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 6, 2, 9, 4]",
+        "[9, 4]"
+      ],
+      [
+        "[8]",
+        "[8]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[1, 2, 3, 4]",
+        "[3, 4]"
+      ]
+    ]
+  },
+  {
+    "id": "py-skip-the-header",
+    "domain": "Python",
+    "topic": "Slicing",
+    "title": "Skip the header",
+    "task": "Remove the first item.",
+    "hint": "Slices start at the first index and stop before the second. Negative indices count from the end.",
+    "example": "x = [3, 6, 2, 9, 4]\nprint(x[1:3])\n# [6, 2]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 6, 2, 9, 4]",
+        "[6, 2, 9, 4]"
+      ],
+      [
+        "[8]",
+        "[]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[1, 2, 3, 4]",
+        "[2, 3, 4]"
+      ]
+    ]
+  },
+  {
+    "id": "py-reverse-a-batch",
+    "domain": "Python",
+    "topic": "Slicing",
+    "title": "Reverse a batch",
+    "task": "Return the items in reverse order.",
+    "hint": "Slices start at the first index and stop before the second. Negative indices count from the end.",
+    "example": "x = [3, 6, 2, 9, 4]\nprint(x[1:3])\n# [6, 2]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 6, 2, 9, 4]",
+        "[4, 9, 2, 6, 3]"
+      ],
+      [
+        "[8]",
+        "[8]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[1, 2, 3, 4]",
+        "[4, 3, 2, 1]"
+      ]
+    ]
+  },
+  {
+    "id": "py-alternating-samples",
+    "domain": "Python",
+    "topic": "Slicing",
+    "title": "Alternating samples",
+    "task": "Keep items at indices 0, 2, 4 and so on.",
+    "hint": "Slices start at the first index and stop before the second. Negative indices count from the end.",
+    "example": "x = [3, 6, 2, 9, 4]\nprint(x[1:3])\n# [6, 2]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 6, 2, 9, 4]",
+        "[3, 2, 4]"
+      ],
+      [
+        "[8]",
+        "[8]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[1, 2, 3, 4]",
+        "[1, 3]"
+      ]
+    ]
+  },
+  {
+    "id": "py-odd-positions",
+    "domain": "Python",
+    "topic": "Slicing",
+    "title": "Odd positions",
+    "task": "Keep items at indices 1, 3, 5 and so on.",
+    "hint": "Slices start at the first index and stop before the second. Negative indices count from the end.",
+    "example": "x = [3, 6, 2, 9, 4]\nprint(x[1:3])\n# [6, 2]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 6, 2, 9, 4]",
+        "[6, 9]"
+      ],
+      [
+        "[8]",
+        "[]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[1, 2, 3, 4]",
+        "[2, 4]"
+      ]
+    ]
+  },
+  {
+    "id": "py-trim-boundaries",
+    "domain": "Python",
+    "topic": "Slicing",
+    "title": "Trim boundaries",
+    "task": "Remove both the first and last items. Short lists give an empty list.",
+    "hint": "Slices start at the first index and stop before the second. Negative indices count from the end.",
+    "example": "x = [3, 6, 2, 9, 4]\nprint(x[1:3])\n# [6, 2]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 6, 2, 9, 4]",
+        "[6, 2, 9]"
+      ],
+      [
+        "[8]",
+        "[]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[1, 2, 3, 4]",
+        "[2, 3]"
+      ]
+    ]
+  },
+  {
+    "id": "py-rotate-left",
+    "domain": "Python",
+    "topic": "Slicing",
+    "title": "Rotate left",
+    "task": "Move the first item to the end, leaving empty lists empty.",
+    "hint": "Slices start at the first index and stop before the second. Negative indices count from the end.",
+    "example": "x = [3, 6, 2, 9, 4]\nprint(x[1:3])\n# [6, 2]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 6, 2, 9, 4]",
+        "[6, 2, 9, 4, 3]"
+      ],
+      [
+        "[8]",
+        "[8]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[1, 2, 3, 4]",
+        "[2, 3, 4, 1]"
+      ]
+    ]
+  },
+  {
+    "id": "py-split-a-batch",
+    "domain": "Python",
+    "topic": "Slicing",
+    "title": "Split a batch",
+    "task": "Return two lists inside a list. The first gets half the items rounded down, the second gets the rest.",
+    "hint": "Slices start at the first index and stop before the second. Negative indices count from the end.",
+    "example": "x = [3, 6, 2, 9, 4]\nprint(x[1:3])\n# [6, 2]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 6, 2, 9, 4]",
+        "[[3, 6], [2, 9, 4]]"
+      ],
+      [
+        "[8]",
+        "[[], [8]]"
+      ],
+      [
+        "[]",
+        "[[], []]"
+      ],
+      [
+        "[1, 2, 3, 4]",
+        "[[1, 2], [3, 4]]"
+      ]
+    ]
+  },
+  {
+    "id": "py-keep-gains",
+    "domain": "Python",
+    "topic": "Filtering",
+    "title": "Keep gains",
+    "task": "Keep strictly positive numbers.",
+    "hint": "A condition after the loop controls membership. Preserve order and duplicates unless asked otherwise.",
+    "example": "x = [0, -2, 4, 5, 5, 12]\nprint([n for n in x if n > 3])\n# [4, 5, 5, 12]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[0, -2, 4, 5, 5, 12]",
+        "[4, 5, 5, 12]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[-9, -3, 3, 2]",
+        "[3, 2]"
+      ],
+      [
+        "[10, 1, 0, 6]",
+        "[10, 1, 6]"
+      ]
+    ]
+  },
+  {
+    "id": "py-track-losses",
+    "domain": "Python",
+    "topic": "Filtering",
+    "title": "Track losses",
+    "task": "Keep only negative values.",
+    "hint": "A condition after the loop controls membership. Preserve order and duplicates unless asked otherwise.",
+    "example": "x = [0, -2, 4, 5, 5, 12]\nprint([n for n in x if n > 3])\n# [4, 5, 5, 12]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[0, -2, 4, 5, 5, 12]",
+        "[-2]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[-9, -3, 3, 2]",
+        "[-9, -3]"
+      ],
+      [
+        "[10, 1, 0, 6]",
+        "[]"
+      ]
+    ]
+  },
+  {
+    "id": "py-drop-zero-readings",
+    "domain": "Python",
+    "topic": "Filtering",
+    "title": "Drop zero readings",
+    "task": "Keep every nonzero reading.",
+    "hint": "A condition after the loop controls membership. Preserve order and duplicates unless asked otherwise.",
+    "example": "x = [0, -2, 4, 5, 5, 12]\nprint([n for n in x if n > 3])\n# [4, 5, 5, 12]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[0, -2, 4, 5, 5, 12]",
+        "[-2, 4, 5, 5, 12]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[-9, -3, 3, 2]",
+        "[-9, -3, 3, 2]"
+      ],
+      [
+        "[10, 1, 0, 6]",
+        "[10, 1, 6]"
+      ]
+    ]
+  },
+  {
+    "id": "py-even-readings",
+    "domain": "Python",
+    "topic": "Filtering",
+    "title": "Even readings",
+    "task": "Keep numbers divisible by two, including zero.",
+    "hint": "A condition after the loop controls membership. Preserve order and duplicates unless asked otherwise.",
+    "example": "x = [0, -2, 4, 5, 5, 12]\nprint([n for n in x if n > 3])\n# [4, 5, 5, 12]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[0, -2, 4, 5, 5, 12]",
+        "[0, -2, 4, 12]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[-9, -3, 3, 2]",
+        "[2]"
+      ],
+      [
+        "[10, 1, 0, 6]",
+        "[10, 0, 6]"
+      ]
+    ]
+  },
+  {
+    "id": "py-middle-band",
+    "domain": "Python",
+    "topic": "Filtering",
+    "title": "Middle band",
+    "task": "Keep values from 2 through 5 inclusive.",
+    "hint": "A condition after the loop controls membership. Preserve order and duplicates unless asked otherwise.",
+    "example": "x = [0, -2, 4, 5, 5, 12]\nprint([n for n in x if n > 3])\n# [4, 5, 5, 12]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[0, -2, 4, 5, 5, 12]",
+        "[4, 5, 5]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[-9, -3, 3, 2]",
+        "[3, 2]"
+      ],
+      [
+        "[10, 1, 0, 6]",
+        "[]"
+      ]
+    ]
+  },
+  {
+    "id": "py-find-outliers",
+    "domain": "Python",
+    "topic": "Filtering",
+    "title": "Find outliers",
+    "task": "Keep values with absolute value greater than 5.",
+    "hint": "A condition after the loop controls membership. Preserve order and duplicates unless asked otherwise.",
+    "example": "x = [0, -2, 4, 5, 5, 12]\nprint([n for n in x if n > 3])\n# [4, 5, 5, 12]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[0, -2, 4, 5, 5, 12]",
+        "[12]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[-9, -3, 3, 2]",
+        "[-9]"
+      ],
+      [
+        "[10, 1, 0, 6]",
+        "[10, 6]"
+      ]
+    ]
+  },
+  {
+    "id": "py-positive-squares",
+    "domain": "Python",
+    "topic": "Filtering",
+    "title": "Positive squares",
+    "task": "Return squares of strictly positive values only.",
+    "hint": "A condition after the loop controls membership. Preserve order and duplicates unless asked otherwise.",
+    "example": "x = [0, -2, 4, 5, 5, 12]\nprint([n for n in x if n > 3])\n# [4, 5, 5, 12]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[0, -2, 4, 5, 5, 12]",
+        "[16, 25, 25, 144]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[-9, -3, 3, 2]",
+        "[9, 4]"
+      ],
+      [
+        "[10, 1, 0, 6]",
+        "[100, 1, 36]"
+      ]
+    ]
+  },
+  {
+    "id": "py-flag-positions",
+    "domain": "Python",
+    "topic": "Filtering",
+    "title": "Flag positions",
+    "task": "Return zero-based indices of readings greater than or equal to 5.",
+    "hint": "A condition after the loop controls membership. Preserve order and duplicates unless asked otherwise.",
+    "example": "x = [0, -2, 4, 5, 5, 12]\nprint([n for n in x if n > 3])\n# [4, 5, 5, 12]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[0, -2, 4, 5, 5, 12]",
+        "[3, 4, 5]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[-9, -3, 3, 2]",
+        "[]"
+      ],
+      [
+        "[10, 1, 0, 6]",
+        "[0, 3]"
+      ]
+    ]
+  },
+  {
+    "id": "py-above-average",
+    "domain": "Python",
+    "topic": "Filtering",
+    "title": "Above average",
+    "task": "Keep values above the arithmetic mean. Return an empty list for empty input.",
+    "hint": "A condition after the loop controls membership. Preserve order and duplicates unless asked otherwise.",
+    "example": "x = [0, -2, 4, 5, 5, 12]\nprint([n for n in x if n > 3])\n# [4, 5, 5, 12]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[0, -2, 4, 5, 5, 12]",
+        "[5, 5, 12]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[-9, -3, 3, 2]",
+        "[3, 2]"
+      ],
+      [
+        "[10, 1, 0, 6]",
+        "[10, 6]"
+      ]
+    ]
+  },
+  {
+    "id": "py-batch-size",
+    "domain": "Python",
+    "topic": "Aggregates",
+    "title": "Batch size",
+    "task": "Return the number of items.",
+    "hint": "Summaries turn many observations into one value. Check the empty case before dividing or taking extremes.",
+    "example": "x = [4, 2, 2, 0, -3]\nprint(sum(x))\n# 5",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 2, 2, 0, -3]",
+        "5"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[7]",
+        "1"
+      ],
+      [
+        "[-8, -4, 0, 3]",
+        "4"
+      ]
+    ]
+  },
+  {
+    "id": "py-highest-reading",
+    "domain": "Python",
+    "topic": "Aggregates",
+    "title": "Highest reading",
+    "task": "Return the maximum or None for an empty list.",
+    "hint": "Summaries turn many observations into one value. Check the empty case before dividing or taking extremes.",
+    "example": "x = [4, 2, 2, 0, -3]\nprint(sum(x))\n# 5",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 2, 2, 0, -3]",
+        "4"
+      ],
+      [
+        "[]",
+        "None"
+      ],
+      [
+        "[7]",
+        "7"
+      ],
+      [
+        "[-8, -4, 0, 3]",
+        "3"
+      ]
+    ]
+  },
+  {
+    "id": "py-smallest-reading",
+    "domain": "Python",
+    "topic": "Aggregates",
+    "title": "Smallest reading",
+    "task": "Return the minimum or None for an empty list.",
+    "hint": "Summaries turn many observations into one value. Check the empty case before dividing or taking extremes.",
+    "example": "x = [4, 2, 2, 0, -3]\nprint(sum(x))\n# 5",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 2, 2, 0, -3]",
+        "-3"
+      ],
+      [
+        "[]",
+        "None"
+      ],
+      [
+        "[7]",
+        "7"
+      ],
+      [
+        "[-8, -4, 0, 3]",
+        "-8"
+      ]
+    ]
+  },
+  {
+    "id": "py-range",
+    "domain": "Python",
+    "topic": "Aggregates",
+    "title": "Range",
+    "task": "Return maximum minus minimum, or zero if empty.",
+    "hint": "Summaries turn many observations into one value. Check the empty case before dividing or taking extremes.",
+    "example": "x = [4, 2, 2, 0, -3]\nprint(sum(x))\n# 5",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 2, 2, 0, -3]",
+        "7"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[7]",
+        "0"
+      ],
+      [
+        "[-8, -4, 0, 3]",
+        "11"
+      ]
+    ]
+  },
+  {
+    "id": "py-mean-reading",
+    "domain": "Python",
+    "topic": "Aggregates",
+    "title": "Mean reading",
+    "task": "Return the arithmetic mean or None if empty.",
+    "hint": "Summaries turn many observations into one value. Check the empty case before dividing or taking extremes.",
+    "example": "x = [4, 2, 2, 0, -3]\nprint(sum(x))\n# 5",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 2, 2, 0, -3]",
+        "1.0"
+      ],
+      [
+        "[]",
+        "None"
+      ],
+      [
+        "[7]",
+        "7.0"
+      ],
+      [
+        "[-8, -4, 0, 3]",
+        "-2.25"
+      ]
+    ]
+  },
+  {
+    "id": "py-exposure",
+    "domain": "Python",
+    "topic": "Aggregates",
+    "title": "Exposure",
+    "task": "Sum the absolute values.",
+    "hint": "Summaries turn many observations into one value. Check the empty case before dividing or taking extremes.",
+    "example": "x = [4, 2, 2, 0, -3]\nprint(sum(x))\n# 5",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 2, 2, 0, -3]",
+        "11"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[7]",
+        "7"
+      ],
+      [
+        "[-8, -4, 0, 3]",
+        "15"
+      ]
+    ]
+  },
+  {
+    "id": "py-loss-count",
+    "domain": "Python",
+    "topic": "Aggregates",
+    "title": "Loss count",
+    "task": "Count negative readings.",
+    "hint": "Summaries turn many observations into one value. Check the empty case before dividing or taking extremes.",
+    "example": "x = [4, 2, 2, 0, -3]\nprint(sum(x))\n# 5",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 2, 2, 0, -3]",
+        "1"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[7]",
+        "0"
+      ],
+      [
+        "[-8, -4, 0, 3]",
+        "2"
+      ]
+    ]
+  },
+  {
+    "id": "py-positive-share",
+    "domain": "Python",
+    "topic": "Aggregates",
+    "title": "Positive share",
+    "task": "Return the fraction of all items strictly above zero, or 0 if empty.",
+    "hint": "Summaries turn many observations into one value. Check the empty case before dividing or taking extremes.",
+    "example": "x = [4, 2, 2, 0, -3]\nprint(sum(x))\n# 5",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 2, 2, 0, -3]",
+        "0.6"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[7]",
+        "1.0"
+      ],
+      [
+        "[-8, -4, 0, 3]",
+        "0.25"
+      ]
+    ]
+  },
+  {
+    "id": "py-median",
+    "domain": "Python",
+    "topic": "Aggregates",
+    "title": "Median",
+    "task": "Return the median, averaging the middle pair for even sizes. Return None if empty.",
+    "hint": "Summaries turn many observations into one value. Check the empty case before dividing or taking extremes.",
+    "example": "x = [4, 2, 2, 0, -3]\nprint(sum(x))\n# 5",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 2, 2, 0, -3]",
+        "2.0"
+      ],
+      [
+        "[]",
+        "None"
+      ],
+      [
+        "[7]",
+        "7.0"
+      ],
+      [
+        "[-8, -4, 0, 3]",
+        "-2.0"
+      ]
+    ]
+  },
+  {
+    "id": "py-clean-a-column",
+    "domain": "Python",
+    "topic": "String lists",
+    "title": "Clean a column",
+    "task": "Strip each string and keep even empty results.",
+    "hint": "Apply a string method to each element. Use a condition to omit unwanted rows.",
+    "example": "x = ['Tea', 'tea', 'Milk', '', 'TOAST']\nprint([s.lower() for s in x])\n# ['tea', 'tea', 'milk', '', 'toast']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "['Tea', 'tea', 'Milk', '', 'TOAST']",
+        "['Tea', 'tea', 'Milk', '', 'TOAST']"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "['  hi ', ' a', '  ']",
+        "['hi', 'a', '']"
+      ],
+      [
+        "['b', 'Map', 'Ant', 'Anna']",
+        "['b', 'Map', 'Ant', 'Anna']"
+      ]
+    ]
+  },
+  {
+    "id": "py-discard-blanks",
+    "domain": "Python",
+    "topic": "String lists",
+    "title": "Discard blanks",
+    "task": "Remove whitespace-only and empty strings. Preserve the original text for retained items.",
+    "hint": "Apply a string method to each element. Use a condition to omit unwanted rows.",
+    "example": "x = ['Tea', 'tea', 'Milk', '', 'TOAST']\nprint([s.lower() for s in x])\n# ['tea', 'tea', 'milk', '', 'toast']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "['Tea', 'tea', 'Milk', '', 'TOAST']",
+        "['Tea', 'tea', 'Milk', 'TOAST']"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "['  hi ', ' a', '  ']",
+        "['  hi ', ' a']"
+      ],
+      [
+        "['b', 'Map', 'Ant', 'Anna']",
+        "['b', 'Map', 'Ant', 'Anna']"
+      ]
+    ]
+  },
+  {
+    "id": "py-character-counts",
+    "domain": "Python",
+    "topic": "String lists",
+    "title": "Character counts",
+    "task": "Return the length of each string including spaces.",
+    "hint": "Apply a string method to each element. Use a condition to omit unwanted rows.",
+    "example": "x = ['Tea', 'tea', 'Milk', '', 'TOAST']\nprint([s.lower() for s in x])\n# ['tea', 'tea', 'milk', '', 'toast']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "['Tea', 'tea', 'Milk', '', 'TOAST']",
+        "[3, 3, 4, 0, 5]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "['  hi ', ' a', '  ']",
+        "[5, 2, 2]"
+      ],
+      [
+        "['b', 'Map', 'Ant', 'Anna']",
+        "[1, 3, 3, 4]"
+      ]
+    ]
+  },
+  {
+    "id": "py-title-labels",
+    "domain": "Python",
+    "topic": "String lists",
+    "title": "Title labels",
+    "task": "Apply Python title case to each string.",
+    "hint": "Apply a string method to each element. Use a condition to omit unwanted rows.",
+    "example": "x = ['Tea', 'tea', 'Milk', '', 'TOAST']\nprint([s.lower() for s in x])\n# ['tea', 'tea', 'milk', '', 'toast']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "['Tea', 'tea', 'Milk', '', 'TOAST']",
+        "['Tea', 'Tea', 'Milk', '', 'Toast']"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "['  hi ', ' a', '  ']",
+        "['  Hi ', ' A', '  ']"
+      ],
+      [
+        "['b', 'Map', 'Ant', 'Anna']",
+        "['B', 'Map', 'Ant', 'Anna']"
+      ]
+    ]
+  },
+  {
+    "id": "py-join-a-row",
+    "domain": "Python",
+    "topic": "String lists",
+    "title": "Join a row",
+    "task": "Join all fields with commas, without extra spaces.",
+    "hint": "Apply a string method to each element. Use a condition to omit unwanted rows.",
+    "example": "x = ['Tea', 'tea', 'Milk', '', 'TOAST']\nprint([s.lower() for s in x])\n# ['tea', 'tea', 'milk', '', 'toast']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "['Tea', 'tea', 'Milk', '', 'TOAST']",
+        "'Tea,tea,Milk,,TOAST'"
+      ],
+      [
+        "[]",
+        "''"
+      ],
+      [
+        "['  hi ', ' a', '  ']",
+        "'  hi , a,  '"
+      ],
+      [
+        "['b', 'Map', 'Ant', 'Anna']",
+        "'b,Map,Ant,Anna'"
+      ]
+    ]
+  },
+  {
+    "id": "py-find-t-labels",
+    "domain": "Python",
+    "topic": "String lists",
+    "title": "Find T labels",
+    "task": "Keep strings beginning with T or t, without trimming.",
+    "hint": "Apply a string method to each element. Use a condition to omit unwanted rows.",
+    "example": "x = ['Tea', 'tea', 'Milk', '', 'TOAST']\nprint([s.lower() for s in x])\n# ['tea', 'tea', 'milk', '', 'toast']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "['Tea', 'tea', 'Milk', '', 'TOAST']",
+        "['Tea', 'tea', 'TOAST']"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "['  hi ', ' a', '  ']",
+        "[]"
+      ],
+      [
+        "['b', 'Map', 'Ant', 'Anna']",
+        "[]"
+      ]
+    ]
+  },
+  {
+    "id": "py-longest-label",
+    "domain": "Python",
+    "topic": "String lists",
+    "title": "Longest label",
+    "task": "Return the first longest string, or None if the input list is empty.",
+    "hint": "Apply a string method to each element. Use a condition to omit unwanted rows.",
+    "example": "x = ['Tea', 'tea', 'Milk', '', 'TOAST']\nprint([s.lower() for s in x])\n# ['tea', 'tea', 'milk', '', 'toast']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "['Tea', 'tea', 'Milk', '', 'TOAST']",
+        "'TOAST'"
+      ],
+      [
+        "[]",
+        "None"
+      ],
+      [
+        "['  hi ', ' a', '  ']",
+        "'  hi '"
+      ],
+      [
+        "['b', 'Map', 'Ant', 'Anna']",
+        "'Anna'"
+      ]
+    ]
+  },
+  {
+    "id": "py-sort-by-length",
+    "domain": "Python",
+    "topic": "String lists",
+    "title": "Sort by length",
+    "task": "Sort strings shortest first. Preserve tie order.",
+    "hint": "Apply a string method to each element. Use a condition to omit unwanted rows.",
+    "example": "x = ['Tea', 'tea', 'Milk', '', 'TOAST']\nprint([s.lower() for s in x])\n# ['tea', 'tea', 'milk', '', 'toast']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "['Tea', 'tea', 'Milk', '', 'TOAST']",
+        "['', 'Tea', 'tea', 'Milk', 'TOAST']"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "['  hi ', ' a', '  ']",
+        "[' a', '  ', '  hi ']"
+      ],
+      [
+        "['b', 'Map', 'Ant', 'Anna']",
+        "['b', 'Map', 'Ant', 'Anna']"
+      ]
+    ]
+  },
+  {
+    "id": "py-canonical-tags",
+    "domain": "Python",
+    "topic": "String lists",
+    "title": "Canonical tags",
+    "task": "Trim and lowercase tags, drop blanks, then return sorted unique tags.",
+    "hint": "Apply a string method to each element. Use a condition to omit unwanted rows.",
+    "example": "x = ['Tea', 'tea', 'Milk', '', 'TOAST']\nprint([s.lower() for s in x])\n# ['tea', 'tea', 'milk', '', 'toast']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "['Tea', 'tea', 'Milk', '', 'TOAST']",
+        "['milk', 'tea', 'toast']"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "['  hi ', ' a', '  ']",
+        "['a', 'hi']"
+      ],
+      [
+        "['b', 'Map', 'Ant', 'Anna']",
+        "['anna', 'ant', 'b', 'map']"
+      ]
+    ]
+  },
+  {
+    "id": "py-cardinality",
+    "domain": "Python",
+    "topic": "Distinct values",
+    "title": "Cardinality",
+    "task": "Count distinct values.",
+    "hint": "A set removes repeats. Use counts or dictionary insertion order when the original order matters.",
+    "example": "x = [3, 1, 3, 5, 1, 3]\nprint(sorted(set(x)))\n# [1, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 1, 3, 5, 1, 3]",
+        "3"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[2, 2]",
+        "1"
+      ],
+      [
+        "[5, 4, 0]",
+        "3"
+      ]
+    ]
+  },
+  {
+    "id": "py-excess-rows",
+    "domain": "Python",
+    "topic": "Distinct values",
+    "title": "Excess rows",
+    "task": "Count duplicates beyond the first occurrence of each value.",
+    "hint": "A set removes repeats. Use counts or dictionary insertion order when the original order matters.",
+    "example": "x = [3, 1, 3, 5, 1, 3]\nprint(sorted(set(x)))\n# [1, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 1, 3, 5, 1, 3]",
+        "3"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[2, 2]",
+        "1"
+      ],
+      [
+        "[5, 4, 0]",
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "py-uniqueness-check",
+    "domain": "Python",
+    "topic": "Distinct values",
+    "title": "Uniqueness check",
+    "task": "Return a Boolean indicating whether every item is distinct. Empty counts as unique.",
+    "hint": "A set removes repeats. Use counts or dictionary insertion order when the original order matters.",
+    "example": "x = [3, 1, 3, 5, 1, 3]\nprint(sorted(set(x)))\n# [1, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 1, 3, 5, 1, 3]",
+        "False"
+      ],
+      [
+        "[]",
+        "True"
+      ],
+      [
+        "[2, 2]",
+        "False"
+      ],
+      [
+        "[5, 4, 0]",
+        "True"
+      ]
+    ]
+  },
+  {
+    "id": "py-first-occurrence",
+    "domain": "Python",
+    "topic": "Distinct values",
+    "title": "First occurrence",
+    "task": "Deduplicate while preserving first appearance.",
+    "hint": "A set removes repeats. Use counts or dictionary insertion order when the original order matters.",
+    "example": "x = [3, 1, 3, 5, 1, 3]\nprint(sorted(set(x)))\n# [1, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 1, 3, 5, 1, 3]",
+        "[3, 1, 5]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[2, 2]",
+        "[2]"
+      ],
+      [
+        "[5, 4, 0]",
+        "[5, 4, 0]"
+      ]
+    ]
+  },
+  {
+    "id": "py-repeated-codes",
+    "domain": "Python",
+    "topic": "Distinct values",
+    "title": "Repeated codes",
+    "task": "List the distinct repeated values in ascending order.",
+    "hint": "A set removes repeats. Use counts or dictionary insertion order when the original order matters.",
+    "example": "x = [3, 1, 3, 5, 1, 3]\nprint(sorted(set(x)))\n# [1, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 1, 3, 5, 1, 3]",
+        "[1, 3]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[2, 2]",
+        "[2]"
+      ],
+      [
+        "[5, 4, 0]",
+        "[]"
+      ]
+    ]
+  },
+  {
+    "id": "py-singletons",
+    "domain": "Python",
+    "topic": "Distinct values",
+    "title": "Singletons",
+    "task": "Return only values that occur once, in original order.",
+    "hint": "A set removes repeats. Use counts or dictionary insertion order when the original order matters.",
+    "example": "x = [3, 1, 3, 5, 1, 3]\nprint(sorted(set(x)))\n# [1, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 1, 3, 5, 1, 3]",
+        "[5]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[2, 2]",
+        "[]"
+      ],
+      [
+        "[5, 4, 0]",
+        "[5, 4, 0]"
+      ]
+    ]
+  },
+  {
+    "id": "py-mode",
+    "domain": "Python",
+    "topic": "Distinct values",
+    "title": "Mode",
+    "task": "Return the most frequent item. Break ties by first appearance. Return None if empty.",
+    "hint": "A set removes repeats. Use counts or dictionary insertion order when the original order matters.",
+    "example": "x = [3, 1, 3, 5, 1, 3]\nprint(sorted(set(x)))\n# [1, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 1, 3, 5, 1, 3]",
+        "3"
+      ],
+      [
+        "[]",
+        "None"
+      ],
+      [
+        "[2, 2]",
+        "2"
+      ],
+      [
+        "[5, 4, 0]",
+        "5"
+      ]
+    ]
+  },
+  {
+    "id": "py-second-highest",
+    "domain": "Python",
+    "topic": "Distinct values",
+    "title": "Second highest",
+    "task": "Return the second largest distinct value or None if unavailable.",
+    "hint": "A set removes repeats. Use counts or dictionary insertion order when the original order matters.",
+    "example": "x = [3, 1, 3, 5, 1, 3]\nprint(sorted(set(x)))\n# [1, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 1, 3, 5, 1, 3]",
+        "3"
+      ],
+      [
+        "[]",
+        "None"
+      ],
+      [
+        "[2, 2]",
+        "None"
+      ],
+      [
+        "[5, 4, 0]",
+        "4"
+      ]
+    ]
+  },
+  {
+    "id": "py-frequency-table",
+    "domain": "Python",
+    "topic": "Distinct values",
+    "title": "Frequency table",
+    "task": "Return a dictionary from each value to its count.",
+    "hint": "A set removes repeats. Use counts or dictionary insertion order when the original order matters.",
+    "example": "x = [3, 1, 3, 5, 1, 3]\nprint(sorted(set(x)))\n# [1, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[3, 1, 3, 5, 1, 3]",
+        "{3: 3, 1: 2, 5: 1}"
+      ],
+      [
+        "[]",
+        "{}"
+      ],
+      [
+        "[2, 2]",
+        "{2: 2}"
+      ],
+      [
+        "[5, 4, 0]",
+        "{5: 1, 4: 1, 0: 1}"
+      ]
+    ]
+  },
+  {
+    "id": "py-pen-inventory",
+    "domain": "Python",
+    "topic": "Dictionaries",
+    "title": "Pen inventory",
+    "task": "Return the value for pen, defaulting to zero.",
+    "hint": "Iterate over items() for key and value together. Use get for keys that might be absent.",
+    "example": "x = {'pen': 4, 'bag': 0, 'cup': 2}\nprint(list(x.keys()))\n# ['pen', 'bag', 'cup']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "{'pen': 4, 'bag': 0, 'cup': 2}",
+        "4"
+      ],
+      [
+        "{}",
+        "0"
+      ],
+      [
+        "{'bag': 7, 'pen': -1}",
+        "-1"
+      ],
+      [
+        "{'z': 3, 'b': 3, 'a': 5}",
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "py-inventory-total",
+    "domain": "Python",
+    "topic": "Dictionaries",
+    "title": "Inventory total",
+    "task": "Sum all values, including adjustments.",
+    "hint": "Iterate over items() for key and value together. Use get for keys that might be absent.",
+    "example": "x = {'pen': 4, 'bag': 0, 'cup': 2}\nprint(list(x.keys()))\n# ['pen', 'bag', 'cup']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "{'pen': 4, 'bag': 0, 'cup': 2}",
+        "6"
+      ],
+      [
+        "{}",
+        "0"
+      ],
+      [
+        "{'bag': 7, 'pen': -1}",
+        "6"
+      ],
+      [
+        "{'z': 3, 'b': 3, 'a': 5}",
+        "11"
+      ]
+    ]
+  },
+  {
+    "id": "py-alphabetical-keys",
+    "domain": "Python",
+    "topic": "Dictionaries",
+    "title": "Alphabetical keys",
+    "task": "Return a sorted list of keys.",
+    "hint": "Iterate over items() for key and value together. Use get for keys that might be absent.",
+    "example": "x = {'pen': 4, 'bag': 0, 'cup': 2}\nprint(list(x.keys()))\n# ['pen', 'bag', 'cup']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "{'pen': 4, 'bag': 0, 'cup': 2}",
+        "['bag', 'cup', 'pen']"
+      ],
+      [
+        "{}",
+        "[]"
+      ],
+      [
+        "{'bag': 7, 'pen': -1}",
+        "['bag', 'pen']"
+      ],
+      [
+        "{'z': 3, 'b': 3, 'a': 5}",
+        "['a', 'b', 'z']"
+      ]
+    ]
+  },
+  {
+    "id": "py-available-items",
+    "domain": "Python",
+    "topic": "Dictionaries",
+    "title": "Available items",
+    "task": "Return keys with positive values in insertion order.",
+    "hint": "Iterate over items() for key and value together. Use get for keys that might be absent.",
+    "example": "x = {'pen': 4, 'bag': 0, 'cup': 2}\nprint(list(x.keys()))\n# ['pen', 'bag', 'cup']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "{'pen': 4, 'bag': 0, 'cup': 2}",
+        "['pen', 'cup']"
+      ],
+      [
+        "{}",
+        "[]"
+      ],
+      [
+        "{'bag': 7, 'pen': -1}",
+        "['bag']"
+      ],
+      [
+        "{'z': 3, 'b': 3, 'a': 5}",
+        "['z', 'b', 'a']"
+      ]
+    ]
+  },
+  {
+    "id": "py-remove-zero-stock",
+    "domain": "Python",
+    "topic": "Dictionaries",
+    "title": "Remove zero stock",
+    "task": "Return a dictionary excluding entries whose value is zero.",
+    "hint": "Iterate over items() for key and value together. Use get for keys that might be absent.",
+    "example": "x = {'pen': 4, 'bag': 0, 'cup': 2}\nprint(list(x.keys()))\n# ['pen', 'bag', 'cup']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "{'pen': 4, 'bag': 0, 'cup': 2}",
+        "{'pen': 4, 'cup': 2}"
+      ],
+      [
+        "{}",
+        "{}"
+      ],
+      [
+        "{'bag': 7, 'pen': -1}",
+        "{'bag': 7, 'pen': -1}"
+      ],
+      [
+        "{'z': 3, 'b': 3, 'a': 5}",
+        "{'z': 3, 'b': 3, 'a': 5}"
+      ]
+    ]
+  },
+  {
+    "id": "py-restock",
+    "domain": "Python",
+    "topic": "Dictionaries",
+    "title": "Restock",
+    "task": "Return a dictionary with 2 added to every value.",
+    "hint": "Iterate over items() for key and value together. Use get for keys that might be absent.",
+    "example": "x = {'pen': 4, 'bag': 0, 'cup': 2}\nprint(list(x.keys()))\n# ['pen', 'bag', 'cup']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "{'pen': 4, 'bag': 0, 'cup': 2}",
+        "{'pen': 6, 'bag': 2, 'cup': 4}"
+      ],
+      [
+        "{}",
+        "{}"
+      ],
+      [
+        "{'bag': 7, 'pen': -1}",
+        "{'bag': 9, 'pen': 1}"
+      ],
+      [
+        "{'z': 3, 'b': 3, 'a': 5}",
+        "{'z': 5, 'b': 5, 'a': 7}"
+      ]
+    ]
+  },
+  {
+    "id": "py-uppercase-keys",
+    "domain": "Python",
+    "topic": "Dictionaries",
+    "title": "Uppercase keys",
+    "task": "Return a dictionary with uppercase keys and original values.",
+    "hint": "Iterate over items() for key and value together. Use get for keys that might be absent.",
+    "example": "x = {'pen': 4, 'bag': 0, 'cup': 2}\nprint(list(x.keys()))\n# ['pen', 'bag', 'cup']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "{'pen': 4, 'bag': 0, 'cup': 2}",
+        "{'PEN': 4, 'BAG': 0, 'CUP': 2}"
+      ],
+      [
+        "{}",
+        "{}"
+      ],
+      [
+        "{'bag': 7, 'pen': -1}",
+        "{'BAG': 7, 'PEN': -1}"
+      ],
+      [
+        "{'z': 3, 'b': 3, 'a': 5}",
+        "{'Z': 3, 'B': 3, 'A': 5}"
+      ]
+    ]
+  },
+  {
+    "id": "py-top-item",
+    "domain": "Python",
+    "topic": "Dictionaries",
+    "title": "Top item",
+    "task": "Return the key with the highest value. Use the first in a tie and None if empty.",
+    "hint": "Iterate over items() for key and value together. Use get for keys that might be absent.",
+    "example": "x = {'pen': 4, 'bag': 0, 'cup': 2}\nprint(list(x.keys()))\n# ['pen', 'bag', 'cup']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "{'pen': 4, 'bag': 0, 'cup': 2}",
+        "'pen'"
+      ],
+      [
+        "{}",
+        "None"
+      ],
+      [
+        "{'bag': 7, 'pen': -1}",
+        "'bag'"
+      ],
+      [
+        "{'z': 3, 'b': 3, 'a': 5}",
+        "'a'"
+      ]
+    ]
+  },
+  {
+    "id": "py-stock-ranking",
+    "domain": "Python",
+    "topic": "Dictionaries",
+    "title": "Stock ranking",
+    "task": "Return keys sorted by descending value. Keep insertion order for ties.",
+    "hint": "Iterate over items() for key and value together. Use get for keys that might be absent.",
+    "example": "x = {'pen': 4, 'bag': 0, 'cup': 2}\nprint(list(x.keys()))\n# ['pen', 'bag', 'cup']",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "{'pen': 4, 'bag': 0, 'cup': 2}",
+        "['pen', 'cup', 'bag']"
+      ],
+      [
+        "{}",
+        "[]"
+      ],
+      [
+        "{'bag': 7, 'pen': -1}",
+        "['bag', 'pen']"
+      ],
+      [
+        "{'z': 3, 'b': 3, 'a': 5}",
+        "['a', 'z', 'b']"
+      ]
+    ]
+  },
+  {
+    "id": "py-pair-sums",
+    "domain": "Python",
+    "topic": "Paired columns",
+    "title": "Pair sums",
+    "task": "Add corresponding items and return a list. Ignore unmatched items.",
+    "hint": "x contains two lists. zip pairs them up to the shorter length. *x unpacks the two columns.",
+    "example": "x = [[2, 5, 3], [4, 1, 3]]\nprint(list(zip(*x)))\n# [(2, 4), (5, 1), (3, 3)]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 5, 3], [4, 1, 3]]",
+        "[6, 6, 6]"
+      ],
+      [
+        "[[], []]",
+        "[]"
+      ],
+      [
+        "[[8, 2], [3]]",
+        "[11]"
+      ],
+      [
+        "[[1], [-1, 7]]",
+        "[0]"
+      ]
+    ]
+  },
+  {
+    "id": "py-pair-differences",
+    "domain": "Python",
+    "topic": "Paired columns",
+    "title": "Pair differences",
+    "task": "Subtract the second column from the first, pairwise. Ignore unmatched items.",
+    "hint": "x contains two lists. zip pairs them up to the shorter length. *x unpacks the two columns.",
+    "example": "x = [[2, 5, 3], [4, 1, 3]]\nprint(list(zip(*x)))\n# [(2, 4), (5, 1), (3, 3)]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 5, 3], [4, 1, 3]]",
+        "[-2, 4, 0]"
+      ],
+      [
+        "[[], []]",
+        "[]"
+      ],
+      [
+        "[[8, 2], [3]]",
+        "[5]"
+      ],
+      [
+        "[[1], [-1, 7]]",
+        "[2]"
+      ]
+    ]
+  },
+  {
+    "id": "py-dot-product",
+    "domain": "Python",
+    "topic": "Paired columns",
+    "title": "Dot product",
+    "task": "Sum products of matching pairs only.",
+    "hint": "x contains two lists. zip pairs them up to the shorter length. *x unpacks the two columns.",
+    "example": "x = [[2, 5, 3], [4, 1, 3]]\nprint(list(zip(*x)))\n# [(2, 4), (5, 1), (3, 3)]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 5, 3], [4, 1, 3]]",
+        "22"
+      ],
+      [
+        "[[], []]",
+        "0"
+      ],
+      [
+        "[[8, 2], [3]]",
+        "24"
+      ],
+      [
+        "[[1], [-1, 7]]",
+        "-1"
+      ]
+    ]
+  },
+  {
+    "id": "py-compare-columns",
+    "domain": "Python",
+    "topic": "Paired columns",
+    "title": "Compare columns",
+    "task": "Count matching positions where the first value is greater than the second.",
+    "hint": "x contains two lists. zip pairs them up to the shorter length. *x unpacks the two columns.",
+    "example": "x = [[2, 5, 3], [4, 1, 3]]\nprint(list(zip(*x)))\n# [(2, 4), (5, 1), (3, 3)]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 5, 3], [4, 1, 3]]",
+        "1"
+      ],
+      [
+        "[[], []]",
+        "0"
+      ],
+      [
+        "[[8, 2], [3]]",
+        "1"
+      ],
+      [
+        "[[1], [-1, 7]]",
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "py-pair-maxima",
+    "domain": "Python",
+    "topic": "Paired columns",
+    "title": "Pair maxima",
+    "task": "Return the larger value from each complete pair.",
+    "hint": "x contains two lists. zip pairs them up to the shorter length. *x unpacks the two columns.",
+    "example": "x = [[2, 5, 3], [4, 1, 3]]\nprint(list(zip(*x)))\n# [(2, 4), (5, 1), (3, 3)]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 5, 3], [4, 1, 3]]",
+        "[4, 5, 3]"
+      ],
+      [
+        "[[], []]",
+        "[]"
+      ],
+      [
+        "[[8, 2], [3]]",
+        "[8]"
+      ],
+      [
+        "[[1], [-1, 7]]",
+        "[1]"
+      ]
+    ]
+  },
+  {
+    "id": "py-missing-pairs",
+    "domain": "Python",
+    "topic": "Paired columns",
+    "title": "Missing pairs",
+    "task": "Count items left over after pairing.",
+    "hint": "x contains two lists. zip pairs them up to the shorter length. *x unpacks the two columns.",
+    "example": "x = [[2, 5, 3], [4, 1, 3]]\nprint(list(zip(*x)))\n# [(2, 4), (5, 1), (3, 3)]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 5, 3], [4, 1, 3]]",
+        "0"
+      ],
+      [
+        "[[], []]",
+        "0"
+      ],
+      [
+        "[[8, 2], [3]]",
+        "1"
+      ],
+      [
+        "[[1], [-1, 7]]",
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "py-combine-columns",
+    "domain": "Python",
+    "topic": "Paired columns",
+    "title": "Combine columns",
+    "task": "Return the entire first list followed by the entire second list.",
+    "hint": "x contains two lists. zip pairs them up to the shorter length. *x unpacks the two columns.",
+    "example": "x = [[2, 5, 3], [4, 1, 3]]\nprint(list(zip(*x)))\n# [(2, 4), (5, 1), (3, 3)]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 5, 3], [4, 1, 3]]",
+        "[2, 5, 3, 4, 1, 3]"
+      ],
+      [
+        "[[], []]",
+        "[]"
+      ],
+      [
+        "[[8, 2], [3]]",
+        "[8, 2, 3]"
+      ],
+      [
+        "[[1], [-1, 7]]",
+        "[1, -1, 7]"
+      ]
+    ]
+  },
+  {
+    "id": "py-shared-identifiers",
+    "domain": "Python",
+    "topic": "Paired columns",
+    "title": "Shared identifiers",
+    "task": "Return sorted distinct values present in both lists, regardless of position.",
+    "hint": "x contains two lists. zip pairs them up to the shorter length. *x unpacks the two columns.",
+    "example": "x = [[2, 5, 3], [4, 1, 3]]\nprint(list(zip(*x)))\n# [(2, 4), (5, 1), (3, 3)]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 5, 3], [4, 1, 3]]",
+        "[3]"
+      ],
+      [
+        "[[], []]",
+        "[]"
+      ],
+      [
+        "[[8, 2], [3]]",
+        "[]"
+      ],
+      [
+        "[[1], [-1, 7]]",
+        "[]"
+      ]
+    ]
+  },
+  {
+    "id": "py-exclusive-identifiers",
+    "domain": "Python",
+    "topic": "Paired columns",
+    "title": "Exclusive identifiers",
+    "task": "Return sorted distinct values present in exactly one list.",
+    "hint": "x contains two lists. zip pairs them up to the shorter length. *x unpacks the two columns.",
+    "example": "x = [[2, 5, 3], [4, 1, 3]]\nprint(list(zip(*x)))\n# [(2, 4), (5, 1), (3, 3)]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 5, 3], [4, 1, 3]]",
+        "[1, 2, 4, 5]"
+      ],
+      [
+        "[[], []]",
+        "[]"
+      ],
+      [
+        "[[8, 2], [3]]",
+        "[2, 3, 8]"
+      ],
+      [
+        "[[1], [-1, 7]]",
+        "[-1, 1, 7]"
+      ]
+    ]
+  },
+  {
+    "id": "py-flatten-rows",
+    "domain": "Python",
+    "topic": "Nested lists",
+    "title": "Flatten rows",
+    "task": "Return one list containing every item in row order.",
+    "hint": "An outer loop selects rows and an inner loop visits their cells. Some rows may be empty.",
+    "example": "x = [[2, 3], [4], []]\nprint([len(row) for row in x])\n# [2, 1, 0]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 3], [4], []]",
+        "[2, 3, 4]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[[-1, 2], [0, 7], [1, 4]]",
+        "[-1, 2, 0, 7, 1, 4]"
+      ],
+      [
+        "[[8], [], [5, 1, 2]]",
+        "[8, 5, 1, 2]"
+      ]
+    ]
+  },
+  {
+    "id": "py-row-totals",
+    "domain": "Python",
+    "topic": "Nested lists",
+    "title": "Row totals",
+    "task": "Return the sum of each row, using zero for empty rows.",
+    "hint": "An outer loop selects rows and an inner loop visits their cells. Some rows may be empty.",
+    "example": "x = [[2, 3], [4], []]\nprint([len(row) for row in x])\n# [2, 1, 0]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 3], [4], []]",
+        "[5, 4, 0]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[[-1, 2], [0, 7], [1, 4]]",
+        "[1, 7, 5]"
+      ],
+      [
+        "[[8], [], [5, 1, 2]]",
+        "[8, 0, 8]"
+      ]
+    ]
+  },
+  {
+    "id": "py-cell-count",
+    "domain": "Python",
+    "topic": "Nested lists",
+    "title": "Cell count",
+    "task": "Count individual cells across all rows.",
+    "hint": "An outer loop selects rows and an inner loop visits their cells. Some rows may be empty.",
+    "example": "x = [[2, 3], [4], []]\nprint([len(row) for row in x])\n# [2, 1, 0]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 3], [4], []]",
+        "3"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[[-1, 2], [0, 7], [1, 4]]",
+        "6"
+      ],
+      [
+        "[[8], [], [5, 1, 2]]",
+        "4"
+      ]
+    ]
+  },
+  {
+    "id": "py-empty-rows",
+    "domain": "Python",
+    "topic": "Nested lists",
+    "title": "Empty rows",
+    "task": "Count empty rows.",
+    "hint": "An outer loop selects rows and an inner loop visits their cells. Some rows may be empty.",
+    "example": "x = [[2, 3], [4], []]\nprint([len(row) for row in x])\n# [2, 1, 0]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 3], [4], []]",
+        "1"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[[-1, 2], [0, 7], [1, 4]]",
+        "0"
+      ],
+      [
+        "[[8], [], [5, 1, 2]]",
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "py-row-leaders",
+    "domain": "Python",
+    "topic": "Nested lists",
+    "title": "Row leaders",
+    "task": "Return the first item of each nonempty row.",
+    "hint": "An outer loop selects rows and an inner loop visits their cells. Some rows may be empty.",
+    "example": "x = [[2, 3], [4], []]\nprint([len(row) for row in x])\n# [2, 1, 0]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 3], [4], []]",
+        "[2, 4]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[[-1, 2], [0, 7], [1, 4]]",
+        "[-1, 0, 1]"
+      ],
+      [
+        "[[8], [], [5, 1, 2]]",
+        "[8, 5]"
+      ]
+    ]
+  },
+  {
+    "id": "py-row-peaks",
+    "domain": "Python",
+    "topic": "Nested lists",
+    "title": "Row peaks",
+    "task": "Return the maximum of each row, using None for empty rows.",
+    "hint": "An outer loop selects rows and an inner loop visits their cells. Some rows may be empty.",
+    "example": "x = [[2, 3], [4], []]\nprint([len(row) for row in x])\n# [2, 1, 0]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 3], [4], []]",
+        "[3, 4, None]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[[-1, 2], [0, 7], [1, 4]]",
+        "[2, 7, 4]"
+      ],
+      [
+        "[[8], [], [5, 1, 2]]",
+        "[8, None, 5]"
+      ]
+    ]
+  },
+  {
+    "id": "py-matrix-sum",
+    "domain": "Python",
+    "topic": "Nested lists",
+    "title": "Matrix sum",
+    "task": "Sum all cells into one number.",
+    "hint": "An outer loop selects rows and an inner loop visits their cells. Some rows may be empty.",
+    "example": "x = [[2, 3], [4], []]\nprint([len(row) for row in x])\n# [2, 1, 0]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 3], [4], []]",
+        "9"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[[-1, 2], [0, 7], [1, 4]]",
+        "13"
+      ],
+      [
+        "[[8], [], [5, 1, 2]]",
+        "16"
+      ]
+    ]
+  },
+  {
+    "id": "py-reverse-each-row",
+    "domain": "Python",
+    "topic": "Nested lists",
+    "title": "Reverse each row",
+    "task": "Reverse each row without changing row order.",
+    "hint": "An outer loop selects rows and an inner loop visits their cells. Some rows may be empty.",
+    "example": "x = [[2, 3], [4], []]\nprint([len(row) for row in x])\n# [2, 1, 0]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 3], [4], []]",
+        "[[3, 2], [4], []]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[[-1, 2], [0, 7], [1, 4]]",
+        "[[2, -1], [7, 0], [4, 1]]"
+      ],
+      [
+        "[[8], [], [5, 1, 2]]",
+        "[[8], [], [2, 1, 5]]"
+      ]
+    ]
+  },
+  {
+    "id": "py-common-columns",
+    "domain": "Python",
+    "topic": "Nested lists",
+    "title": "Common columns",
+    "task": "Transpose into a list of lists, stopping at the shortest row.",
+    "hint": "An outer loop selects rows and an inner loop visits their cells. Some rows may be empty.",
+    "example": "x = [[2, 3], [4], []]\nprint([len(row) for row in x])\n# [2, 1, 0]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[[2, 3], [4], []]",
+        "[]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[[-1, 2], [0, 7], [1, 4]]",
+        "[[-1, 0, 1], [2, 7, 4]]"
+      ],
+      [
+        "[[8], [], [5, 1, 2]]",
+        "[]"
+      ]
+    ]
+  },
+  {
+    "id": "py-count-increases",
+    "domain": "Python",
+    "topic": "Time series",
+    "title": "Count increases",
+    "task": "Count strictly increasing adjacent steps.",
+    "hint": "Pairing a sequence with a shifted copy compares neighbors. Use x[:i+1] to include the current observation.",
+    "example": "x = [4, 7, 7, 1, 8]\nprint([b-a for a,b in zip(x,x[1:])])\n# [3, 0, -6, 7]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 7, 7, 1, 8]",
+        "2"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[3]",
+        "0"
+      ],
+      [
+        "[5, 3, 2, 2]",
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "py-count-declines",
+    "domain": "Python",
+    "topic": "Time series",
+    "title": "Count declines",
+    "task": "Count strictly decreasing adjacent steps.",
+    "hint": "Pairing a sequence with a shifted copy compares neighbors. Use x[:i+1] to include the current observation.",
+    "example": "x = [4, 7, 7, 1, 8]\nprint([b-a for a,b in zip(x,x[1:])])\n# [3, 0, -6, 7]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 7, 7, 1, 8]",
+        "1"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[3]",
+        "0"
+      ],
+      [
+        "[5, 3, 2, 2]",
+        "2"
+      ]
+    ]
+  },
+  {
+    "id": "py-flat-steps",
+    "domain": "Python",
+    "topic": "Time series",
+    "title": "Flat steps",
+    "task": "Count adjacent pairs with equal readings.",
+    "hint": "Pairing a sequence with a shifted copy compares neighbors. Use x[:i+1] to include the current observation.",
+    "example": "x = [4, 7, 7, 1, 8]\nprint([b-a for a,b in zip(x,x[1:])])\n# [3, 0, -6, 7]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 7, 7, 1, 8]",
+        "1"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[3]",
+        "0"
+      ],
+      [
+        "[5, 3, 2, 2]",
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "py-running-total",
+    "domain": "Python",
+    "topic": "Time series",
+    "title": "Running total",
+    "task": "Return cumulative sums, one per reading.",
+    "hint": "Pairing a sequence with a shifted copy compares neighbors. Use x[:i+1] to include the current observation.",
+    "example": "x = [4, 7, 7, 1, 8]\nprint([b-a for a,b in zip(x,x[1:])])\n# [3, 0, -6, 7]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 7, 7, 1, 8]",
+        "[4, 11, 18, 19, 27]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[3]",
+        "[3]"
+      ],
+      [
+        "[5, 3, 2, 2]",
+        "[5, 8, 10, 12]"
+      ]
+    ]
+  },
+  {
+    "id": "py-running-peak",
+    "domain": "Python",
+    "topic": "Time series",
+    "title": "Running peak",
+    "task": "Return the highest value seen so far at each position.",
+    "hint": "Pairing a sequence with a shifted copy compares neighbors. Use x[:i+1] to include the current observation.",
+    "example": "x = [4, 7, 7, 1, 8]\nprint([b-a for a,b in zip(x,x[1:])])\n# [3, 0, -6, 7]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 7, 7, 1, 8]",
+        "[4, 7, 7, 7, 8]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[3]",
+        "[3]"
+      ],
+      [
+        "[5, 3, 2, 2]",
+        "[5, 5, 5, 5]"
+      ]
+    ]
+  },
+  {
+    "id": "py-two-point-average",
+    "domain": "Python",
+    "topic": "Time series",
+    "title": "Two point average",
+    "task": "Return the mean of each complete pair of neighboring values.",
+    "hint": "Pairing a sequence with a shifted copy compares neighbors. Use x[:i+1] to include the current observation.",
+    "example": "x = [4, 7, 7, 1, 8]\nprint([b-a for a,b in zip(x,x[1:])])\n# [3, 0, -6, 7]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 7, 7, 1, 8]",
+        "[5.5, 7.0, 4.0, 4.5]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[3]",
+        "[]"
+      ],
+      [
+        "[5, 3, 2, 2]",
+        "[4.0, 2.5, 2.0]"
+      ]
+    ]
+  },
+  {
+    "id": "py-net-movement",
+    "domain": "Python",
+    "topic": "Time series",
+    "title": "Net movement",
+    "task": "Return last minus first, or 0 if empty.",
+    "hint": "Pairing a sequence with a shifted copy compares neighbors. Use x[:i+1] to include the current observation.",
+    "example": "x = [4, 7, 7, 1, 8]\nprint([b-a for a,b in zip(x,x[1:])])\n# [3, 0, -6, 7]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 7, 7, 1, 8]",
+        "4"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[3]",
+        "0"
+      ],
+      [
+        "[5, 3, 2, 2]",
+        "-3"
+      ]
+    ]
+  },
+  {
+    "id": "py-largest-swing",
+    "domain": "Python",
+    "topic": "Time series",
+    "title": "Largest swing",
+    "task": "Return the largest absolute change between neighbors or 0 without a pair.",
+    "hint": "Pairing a sequence with a shifted copy compares neighbors. Use x[:i+1] to include the current observation.",
+    "example": "x = [4, 7, 7, 1, 8]\nprint([b-a for a,b in zip(x,x[1:])])\n# [3, 0, -6, 7]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 7, 7, 1, 8]",
+        "7"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[3]",
+        "0"
+      ],
+      [
+        "[5, 3, 2, 2]",
+        "2"
+      ]
+    ]
+  },
+  {
+    "id": "py-lag-by-one",
+    "domain": "Python",
+    "topic": "Time series",
+    "title": "Lag by one",
+    "task": "Replace each item with its predecessor, using None for the first. Empty stays empty.",
+    "hint": "Pairing a sequence with a shifted copy compares neighbors. Use x[:i+1] to include the current observation.",
+    "example": "x = [4, 7, 7, 1, 8]\nprint([b-a for a,b in zip(x,x[1:])])\n# [3, 0, -6, 7]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[4, 7, 7, 1, 8]",
+        "[None, 4, 7, 7, 1]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[3]",
+        "[None]"
+      ],
+      [
+        "[5, 3, 2, 2]",
+        "[None, 5, 3, 2]"
+      ]
+    ]
+  },
+  {
+    "id": "py-null-count",
+    "domain": "Python",
+    "topic": "Missing data",
+    "title": "Null count",
+    "task": "Count None entries.",
+    "hint": "Use is None to distinguish a missing observation from a valid zero.",
+    "example": "x = [None, 0, 3, None, 5]\nprint([v for v in x if v is not None])\n# [0, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[None, 0, 3, None, 5]",
+        "2"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[None, None]",
+        "2"
+      ],
+      [
+        "[4, -2, 0, 6]",
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "py-null-mask",
+    "domain": "Python",
+    "topic": "Missing data",
+    "title": "Null mask",
+    "task": "Return a list of Booleans, True at missing entries.",
+    "hint": "Use is None to distinguish a missing observation from a valid zero.",
+    "example": "x = [None, 0, 3, None, 5]\nprint([v for v in x if v is not None])\n# [0, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[None, 0, 3, None, 5]",
+        "[True, False, False, True, False]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[None, None]",
+        "[True, True]"
+      ],
+      [
+        "[4, -2, 0, 6]",
+        "[False, False, False, False]"
+      ]
+    ]
+  },
+  {
+    "id": "py-zero-fill",
+    "domain": "Python",
+    "topic": "Missing data",
+    "title": "Zero fill",
+    "task": "Replace each None with zero.",
+    "hint": "Use is None to distinguish a missing observation from a valid zero.",
+    "example": "x = [None, 0, 3, None, 5]\nprint([v for v in x if v is not None])\n# [0, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[None, 0, 3, None, 5]",
+        "[0, 0, 3, 0, 5]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[None, None]",
+        "[0, 0]"
+      ],
+      [
+        "[4, -2, 0, 6]",
+        "[4, -2, 0, 6]"
+      ]
+    ]
+  },
+  {
+    "id": "py-missing-indices",
+    "domain": "Python",
+    "topic": "Missing data",
+    "title": "Missing indices",
+    "task": "List zero-based positions containing None.",
+    "hint": "Use is None to distinguish a missing observation from a valid zero.",
+    "example": "x = [None, 0, 3, None, 5]\nprint([v for v in x if v is not None])\n# [0, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[None, 0, 3, None, 5]",
+        "[0, 3]"
+      ],
+      [
+        "[]",
+        "[]"
+      ],
+      [
+        "[None, None]",
+        "[0, 1]"
+      ],
+      [
+        "[4, -2, 0, 6]",
+        "[]"
+      ]
+    ]
+  },
+  {
+    "id": "py-complete-batch",
+    "domain": "Python",
+    "topic": "Missing data",
+    "title": "Complete batch",
+    "task": "Return True if there are no missing entries, including for empty input.",
+    "hint": "Use is None to distinguish a missing observation from a valid zero.",
+    "example": "x = [None, 0, 3, None, 5]\nprint([v for v in x if v is not None])\n# [0, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[None, 0, 3, None, 5]",
+        "False"
+      ],
+      [
+        "[]",
+        "True"
+      ],
+      [
+        "[None, None]",
+        "False"
+      ],
+      [
+        "[4, -2, 0, 6]",
+        "True"
+      ]
+    ]
+  },
+  {
+    "id": "py-observed-total",
+    "domain": "Python",
+    "topic": "Missing data",
+    "title": "Observed total",
+    "task": "Sum nonmissing values.",
+    "hint": "Use is None to distinguish a missing observation from a valid zero.",
+    "example": "x = [None, 0, 3, None, 5]\nprint([v for v in x if v is not None])\n# [0, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[None, 0, 3, None, 5]",
+        "8"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[None, None]",
+        "0"
+      ],
+      [
+        "[4, -2, 0, 6]",
+        "8"
+      ]
+    ]
+  },
+  {
+    "id": "py-first-observation",
+    "domain": "Python",
+    "topic": "Missing data",
+    "title": "First observation",
+    "task": "Return the first nonmissing value or None.",
+    "hint": "Use is None to distinguish a missing observation from a valid zero.",
+    "example": "x = [None, 0, 3, None, 5]\nprint([v for v in x if v is not None])\n# [0, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[None, 0, 3, None, 5]",
+        "0"
+      ],
+      [
+        "[]",
+        "None"
+      ],
+      [
+        "[None, None]",
+        "None"
+      ],
+      [
+        "[4, -2, 0, 6]",
+        "4"
+      ]
+    ]
+  },
+  {
+    "id": "py-observed-mean",
+    "domain": "Python",
+    "topic": "Missing data",
+    "title": "Observed mean",
+    "task": "Average nonmissing values, or return None when there are none.",
+    "hint": "Use is None to distinguish a missing observation from a valid zero.",
+    "example": "x = [None, 0, 3, None, 5]\nprint([v for v in x if v is not None])\n# [0, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[None, 0, 3, None, 5]",
+        "2.6666666666666665"
+      ],
+      [
+        "[]",
+        "None"
+      ],
+      [
+        "[None, None]",
+        "None"
+      ],
+      [
+        "[4, -2, 0, 6]",
+        "2.0"
+      ]
+    ]
+  },
+  {
+    "id": "py-missing-share",
+    "domain": "Python",
+    "topic": "Missing data",
+    "title": "Missing share",
+    "task": "Return the fraction of missing entries, or zero for empty input.",
+    "hint": "Use is None to distinguish a missing observation from a valid zero.",
+    "example": "x = [None, 0, 3, None, 5]\nprint([v for v in x if v is not None])\n# [0, 3, 5]",
+    "starter": "def solve(x):\n    ",
+    "cases": [
+      [
+        "[None, 0, 3, None, 5]",
+        "0.4"
+      ],
+      [
+        "[]",
+        "0"
+      ],
+      [
+        "[None, None]",
+        "1.0"
+      ],
+      [
+        "[4, -2, 0, 6]",
+        "0.0"
+      ]
+    ]
+  }
+]

@@ -1,7 +1,7 @@
 {
   "name": "data-skills-arena",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "scripts": {
     "predev": "node prepare.mjs",
@@ -9,8 +9,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node audit.mjs",
-    "smoke": "node smoke.mjs",
+    "test": "node audit.mjs && node library-test.mjs",
+    "smoke": "node smoke.mjs && node library-smoke.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
