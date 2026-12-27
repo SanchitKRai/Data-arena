@@ -39,7 +39,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   };
 
   const handleResetProgress = () => {
-    if (confirm('Are you sure you want to reset Python path drafts, all XP, streak, rank, and weakness history? This action is permanent.')) {
+    if (confirm('Are you sure you want to reset library and Python path drafts, all XP, streak, rank, and weakness history? This action is permanent.')) {
+      localStorage.removeItem('arena_practice_021');
       localStorage.removeItem('arena_path_v2');
       saveProfile(INITIAL_PROFILE);
       localStorage.removeItem('data_arena_mistakes_v1');

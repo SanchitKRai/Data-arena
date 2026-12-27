@@ -364,7 +364,7 @@ summary {
 .revision pre {
   white-space: pre-wrap;
 }
-@media (max-width: 1040px) {
+@media (max-width: 1140px) {
   .top > div {
     flex-wrap: wrap;
     gap: 10px;
@@ -463,3 +463,5 @@ summary {
   padding: 2px 5px;
   border-radius: 5px;
 }
+
+@media(max-width:630px){.top nav button:last-child{grid-column:2}}
