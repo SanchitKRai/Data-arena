@@ -352,6 +352,10 @@ export default function Library({
             </button>
           </div>
           <div role="status">
+            {busy && <p>Checking your solution…</p>}
+            {result && result.checks.length > 0 && (
+              <p>{result.checks.filter((check) => check.passed).length} of {result.checks.length} checks passed</p>
+            )}
             {result?.error && <pre className="error">{result.error}</pre>}
             {result?.checks.map((t) => (
               <pre key={t.label} className={t.passed ? 'pass' : 'error'}>
