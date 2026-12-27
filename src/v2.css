@@ -364,7 +364,7 @@ summary {
 .revision pre {
   white-space: pre-wrap;
 }
-@media (max-width: 1140px) {
+@media (max-width: 1220px) {
   .top > div {
     flex-wrap: wrap;
     gap: 10px;
@@ -464,4 +464,17 @@ summary {
   border-radius: 5px;
 }
 
-@media(max-width:630px){.top nav button:last-child{grid-column:2}}
+@media(max-width:630px){.top nav button:nth-last-child(2){grid-column:1}}
+
+.skip-main {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-160%);
+  z-index: 60;
+  background: #242434;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+.skip-main:focus { transform: none }

@@ -1,3 +1,5 @@
+import {localDay} from './schedule'
+function calendarDate(){return new Date(localDay()*86400000).toISOString().slice(0,10)}
 import { UserProfile, UserRank, MistakeLogItem, AppSettings, SkillDomain } from '../types';
 
 const PROFILE_KEY = 'data_arena_user_profile_v1';
@@ -29,7 +31,7 @@ export const INITIAL_PROFILE: UserProfile = {
   xp: 0,
   rank: 'Beginner',
   streak: 0,
-  lastActiveDate: new Date().toISOString().split('T')[0],
+  lastActiveDate: calendarDate(),
   totalAttempted: 0,
   totalCorrect: 0,
   totalPartial: 0,
@@ -101,11 +103,11 @@ export function addXpAndRecordAttempt(
   scorePct: number
 ): { profile: UserProfile; rankUp: boolean; newRank?: UserRank } {
   const current = getStoredProfile();
-  const today = new Date().toISOString().split('T')[0];
+  const today = calendarDate();
 
   // Update streak
   let newStreak = current.streak || 1;
-  if (current.lastActiveDate !== today) {
+  if (current.totalAttempted>0 && current.lastActiveDate !== today) {
     const lastDate = new Date(current.lastActiveDate);
     const currentDate = new Date(today);
     const diffDays = Math.round((currentDate.getTime() - lastDate.getTime()) / (1000 * 3600 * 24));
@@ -187,7 +189,7 @@ export function logMistake(item: Omit<MistakeLogItem, 'id' | 'date' | 'status' |
     m => m.topic === item.topic && m.questionText === item.questionText
   );
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = calendarDate();
 
   if (existingIndex >= 0) {
     mistakes[existingIndex] = {

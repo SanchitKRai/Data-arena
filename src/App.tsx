@@ -43,6 +43,7 @@ const Library = lazy(() => import('./components/Library'))
 function route(): ArenaType {
   const id = location.hash.slice(1)
   return [
+    'today',
     'library',
     'progress',
     'path',
@@ -95,6 +96,10 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#f8f8f6] text-[#242434] flex flex-col font-sans selection:bg-[#eeecfb] selection:text-[#5546d9]">
+      <a className="skip-main" href="#main-content" onClick={(event) => {
+        event.preventDefault()
+        document.getElementById('main-content')?.focus()
+      }}>Skip to content</a>
       {/* Top Navbar */}
       <Navbar
         currentArena={currentArena}
@@ -107,8 +112,11 @@ export function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-8 pt-4">
+      <main id="main-content" tabIndex={-1} className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-8 pt-4">
         <Suspense fallback={<p role="status">Loading practice…</p>}>
+          {currentArena === 'today' && (
+            <Library key="today" today update={handleUpdateProfile} />
+          )}
           {currentArena === 'library' && (
             <Library update={handleUpdateProfile} />
           )}
@@ -193,7 +201,7 @@ export function App() {
         />
       )}
       <footer className="bottom">
-        Data Arena v02.1 · Progress is saved in this browser only.
+        Data Arena v02.2 · Progress is saved in this browser only.
       </footer>
     </div>
   )
