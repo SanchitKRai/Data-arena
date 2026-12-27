@@ -35,6 +35,8 @@ try {
   await page.clock.setFixedTime(date(1))
   await page.reload()
   await button(/Double the balance/)
+  await page.getByText('Reveal worked example').waitFor()
+  assert.equal(await page.locator('details pre').first().isVisible(), false)
   assert.equal((await editor.inputValue()).trim(), 'def solve(x):')
   await editor.fill('def solve(x):\n    return x+x')
   await button('Check answer')

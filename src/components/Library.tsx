@@ -266,11 +266,20 @@ export default function Library({
       )}
       <div className="lesson">
         <article>
-          <small>Worked example</small>
-          <pre>{q.example}</pre>
-          {q.domain === 'Python' ? (
-            <p>{q.hint}</p>
+          {today && current?.solved ? (
+            <details>
+              <summary>Reveal worked example</summary>
+              <pre>{q.example}</pre>
+              {q.domain === 'Python' && <p>{q.hint}</p>}
+            </details>
           ) : (
+            <>
+              <small>Worked example</small>
+              <pre>{q.example}</pre>
+              {q.domain === 'Python' && <p>{q.hint}</p>}
+            </>
+          )}
+          {q.domain !== 'Python' && (
             q.cases.map(([raw], i) => {
               const rows = JSON.parse(raw) as Record<string, string | number>[]
               return (
