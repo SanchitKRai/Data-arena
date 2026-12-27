@@ -57,6 +57,7 @@ export default function Library({
     }
   }, [])
   const track = bank.filter((q) => q.domain === domain)
+  const terms = search.trim().toLowerCase().split(/\s+/)
   const list = track.filter(
     (q) =>
       (!topic || q.topic === topic) &&
@@ -64,9 +65,7 @@ export default function Library({
         (status === 'done' && history[q.id]?.solved) ||
         (status === 'todo' && !history[q.id]?.solved) ||
         (status === 'draft' && !history[q.id]?.solved && history[q.id]?.draft?.trim() !== q.starter.trim() && !!history[q.id]?.draft?.trim())) &&
-      (q.title + ' ' + q.task + ' ' + q.topic)
-        .toLowerCase()
-        .includes(search.trim().toLowerCase()),
+      terms.every((term) => [q.title, q.task, q.topic].join(' ').toLowerCase().includes(term)),
   )
   const q = bank.find((item) => item.id === id)
   function open(key: string) {
@@ -194,6 +193,7 @@ export default function Library({
             <option value="done">Solved</option>
           </select>
         </div>
+        <p role="status">{list.length} of {track.length} {domain} exercises</p>
         {!list.length && (
           <button
             className="subtle"
